@@ -6,26 +6,28 @@
 
         <div class="d-flex align-items-center">
             {{-- Cart --}}
-            <a
-                href="{{ route('cart.index') }}"
-                @class([
-                    'nav-link position-relative me-4',
-                    'active' => request()->routeIs('cart.index'),
-                ])
-                aria-label="{{ __('View cart') }}"
-            >
-                <span class="fs-4">
-                    <x-icons.cart />
-                </span>
-                @if ($cartItemCount > 0)
-                    <span
-                        class="position-absolute translate-middle badge rounded-pill bg-primary start-100"
-                        style="top: 0.5rem; font-weight: 400; font-size: 11px"
-                    >
-                        {{ $cartItemCount }}
+            @if (config('stickler.options.enable_shopping_cart'))
+                <a
+                    href="{{ route('cart.index') }}"
+                    @class([
+                        'nav-link position-relative me-4',
+                        'active' => request()->routeIs('cart.index'),
+                    ])
+                    aria-label="{{ __('View cart') }}"
+                >
+                    <span class="fs-4">
+                        <x-icons.cart />
                     </span>
-                @endif
-            </a>
+                    @if ($cartItemCount > 0)
+                        <span
+                            class="position-absolute translate-middle badge rounded-pill bg-primary start-100"
+                            style="top: 0.5rem; font-weight: 400; font-size: 11px"
+                        >
+                            {{ $cartItemCount }}
+                        </span>
+                    @endif
+                </a>
+            @endif
 
             {{-- User dashboard --}}
             @if (config('stickler.options.enable_public_login'))

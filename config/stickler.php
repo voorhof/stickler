@@ -63,5 +63,6 @@ return [
 
     'options' => [
         'enable_public_login' => env('ST_ENABLE_PUBLIC_LOGIN', true),
+        'enable_shopping_cart' => env('ST_ENABLE_SHOPPING_CART', true),
     ],
 ];

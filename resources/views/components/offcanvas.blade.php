@@ -63,13 +63,15 @@
                 href="{{ route('products.index') }}"
             >{{ __('Products') }}</a>
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('cart.index'),
-                ])
-                href="{{ route('cart.index') }}"
-            >{{ __('Cart') }}</a>
+            @if (config('stickler.options.enable_shopping_cart'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('cart.index'),
+                    ])
+                    href="{{ route('cart.index') }}"
+                >{{ __('Cart') }}</a>
+            @endif
 
             @if (config('stickler.options.enable_public_login'))
                 <a

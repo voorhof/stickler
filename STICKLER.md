@@ -199,6 +199,16 @@ All authentication views are located in `resources/views/auth/` and use the `<x-
 
 Stickler includes a complete checkout and payment lifecycle integrating a database-backed cart, customer address collection, hosted payment gateway redirects, asynchronous webhook synchronization, and customer email notifications.
 
+### Controlling public shopping
+
+Public shopping is enabled by default. To disable the public cart, checkout, order confirmation, and customer order-history routes and storefront controls, set the following in `.env`:
+
+```dotenv
+ST_ENABLE_SHOPPING_CART=false
+```
+
+Omit this setting or set it to `true` to keep public shopping enabled. Disabling it does not delete existing orders or disable the Mollie payment webhook, which remains available to process updates for in-flight orders. Because this setting controls route registration, rebuild Laravel's route cache after changing it in an environment that uses route caching (run `php artisan route:clear` followed by `php artisan route:cache`).
+
 ### Checkout Flow
 
 1. **Cart Review (`GET /cart`)**: Customers review items, adjust quantities with real-time stock validation, or remove products. Product discounts and variant pricing rules are automatically applied.

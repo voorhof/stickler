@@ -403,18 +403,22 @@
                         </a>
                     @endif
 
-                    @if ($product->variants->isEmpty() && $product->stock_quantity > 0)
-                        @if ($cartItems->contains(fn ($item) => $item->product_id === $product->id && $item->product_variant_id === null))
-                            <a
-                                href="{{ route('cart.index') }}"
-                                class="btn btn-outline-primary btn-sm"
-                            >{{ __('View cart') }}</a>
-                        @else
-                            <form action="{{ route('cart.add', $product) }}" method="POST" class="d-inline">
-                                <x-csrf-input />
-                                <input type="hidden" name="quantity" value="1" />
-                                <button type="submit" class="btn btn-primary btn-sm">{{ __('Add to cart') }}</button>
-                            </form>
+                    @if (config('stickler.options.enable_shopping_cart'))
+                        @if ($product->variants->isEmpty() && $product->stock_quantity > 0)
+                            @if ($cartItems->contains(fn ($item) => $item->product_id === $product->id && $item->product_variant_id === null))
+                                <a
+                                    href="{{ route('cart.index') }}"
+                                    class="btn btn-outline-primary btn-sm"
+                                >{{ __('View cart') }}</a>
+                            @else
+                                <form action="{{ route('cart.add', $product) }}" method="POST" class="d-inline">
+                                    <x-csrf-input />
+                                    <input type="hidden" name="quantity" value="1" />
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        {{ __('Add to cart') }}
+                                    </button>
+                                </form>
+                            @endif
                         @endif
                     @endif
                 </div>
@@ -471,24 +475,26 @@
                                             </span>
                                         @endif
 
-                                        @if ($variant->stock_quantity > 0)
-                                            @if ($cartItems->contains(fn ($item) => $item->product_variant_id === $variant->id))
-                                                <a
-                                                    href="{{ route('cart.index') }}"
-                                                    class="btn btn-outline-primary btn-sm"
-                                                >{{ __('View cart') }}</a>
-                                            @else
-                                                <form
-                                                    action="{{ route('cart.add', [$product, $variant]) }}"
-                                                    method="POST"
-                                                    class="d-inline"
-                                                >
-                                                    <x-csrf-input />
-                                                    <input type="hidden" name="quantity" value="1" />
-                                                    <button type="submit" class="btn btn-primary btn-sm">
-                                                        {{ __('Add to cart') }}
-                                                    </button>
-                                                </form>
+                                        @if (config('stickler.options.enable_shopping_cart'))
+                                            @if ($variant->stock_quantity > 0)
+                                                @if ($cartItems->contains(fn ($item) => $item->product_variant_id === $variant->id))
+                                                    <a
+                                                        href="{{ route('cart.index') }}"
+                                                        class="btn btn-outline-primary btn-sm"
+                                                    >{{ __('View cart') }}</a>
+                                                @else
+                                                    <form
+                                                        action="{{ route('cart.add', [$product, $variant]) }}"
+                                                        method="POST"
+                                                        class="d-inline"
+                                                    >
+                                                        <x-csrf-input />
+                                                        <input type="hidden" name="quantity" value="1" />
+                                                        <button type="submit" class="btn btn-primary btn-sm">
+                                                            {{ __('Add to cart') }}
+                                                        </button>
+                                                    </form>
+                                                @endif
                                             @endif
                                         @endif
                                     </div>

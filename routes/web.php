@@ -87,44 +87,46 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->name('contact.store')
     ->middleware([HttpLogger::class, ProtectAgainstSpam::class, 'throttle:3,1']);
 
-/**
- * CartController GET route (personal, never cached)
- */
-Route::get('/cart', [CartController::class, 'index'])
-    ->middleware('doNotCacheResponse')
-    ->name('cart.index');
+if (config('stickler.options.enable_shopping_cart')) {
+    /**
+     * CartController GET route (personal, never cached)
+     */
+    Route::get('/cart', [CartController::class, 'index'])
+        ->middleware('doNotCacheResponse')
+        ->name('cart.index');
+
+    /**
+     * CartController POST routes (group rate limited to prevent abuse)
+     */
+    Route::middleware(['throttle:10,1'])->group(function () {
+        Route::post('/cart/add/{product}/{productVariant?}', [CartController::class, 'store'])
+            ->name('cart.add');
+
+        Route::post('/cart/items/{item}/update', [CartController::class, 'update'])
+            ->name('cart.items.update');
+
+        Route::post('/cart/items/{item}/remove', [CartController::class, 'destroy'])
+            ->name('cart.items.remove');
+
+        Route::post('/checkout', [CartController::class, 'storeOrder'])
+            ->name('checkout.store');
+
+        Route::post('/checkout/pay/{order}', [CartController::class, 'retryPayment'])
+            ->name('checkout.pay');
+    });
+
+    /**
+     * CartController Checkout GET route
+     */
+    Route::get('/checkout', [CartController::class, 'checkout'])
+        ->name('checkout.index');
+
+    Route::get('/order-confirmed/{order}', [CartController::class, 'thankYou'])
+        ->name('order.confirmed');
+}
 
 /**
- * CartController POST routes (group rate limited to prevent abuse)
- */
-Route::middleware(['throttle:10,1'])->group(function () {
-    Route::post('/cart/add/{product}/{productVariant?}', [CartController::class, 'store'])
-        ->name('cart.add');
-
-    Route::post('/cart/items/{item}/update', [CartController::class, 'update'])
-        ->name('cart.items.update');
-
-    Route::post('/cart/items/{item}/remove', [CartController::class, 'destroy'])
-        ->name('cart.items.remove');
-
-    Route::post('/checkout', [CartController::class, 'storeOrder'])
-        ->name('checkout.store');
-
-    Route::post('/checkout/pay/{order}', [CartController::class, 'retryPayment'])
-        ->name('checkout.pay');
-});
-
-/**
- * CartController Checkout GET route
- */
-Route::get('/checkout', [CartController::class, 'checkout'])
-    ->name('checkout.index');
-
-Route::get('/order-confirmed/{order}', [CartController::class, 'thankYou'])
-    ->name('order.confirmed');
-
-/**
- * Payment webhook routes (no authentication, public endpoints)
+ * Payment webhook route remains available to process payments for existing orders.
  */
 Route::post('/payment/webhook/mollie', [PaymentWebhookController::class, 'handleMollie'])
     ->middleware('throttle:30,1')
