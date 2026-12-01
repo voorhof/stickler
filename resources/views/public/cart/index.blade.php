@@ -123,19 +123,23 @@
                     </table>
                 </div>
 
-                <div class="mb-4">
-                    @guest
-                        <p class="text-muted text-end">
-                            {{ __('Already have an account?') }}
-                            <a href="{{ route('login') }}">{{ __('Log in') }}</a>
-                            {{ __('or') }}
-                            <a href="{{ route('register') }}">{{ __('create an account to track your order') }}</a>.
-                        </p>
-                    @endguest
-                    @auth
-                        <p class="text-muted">{{ __('Logged in as') }} <strong>{{ auth()->user()->name }}</strong>.</p>
-                    @endauth
-                </div>
+                @if (config('stickler.options.enable_public_login'))
+                    <div class="mb-4">
+                        @guest
+                            <p class="text-muted text-end">
+                                {{ __('Already have an account?') }}
+                                <a href="{{ route('login') }}">{{ __('Log in') }}</a>
+                                {{ __('or') }}
+                                <a href="{{ route('register') }}">{{ __('create an account to track your order') }}</a>.
+                            </p>
+                        @endguest
+                        @auth
+                            <p class="text-muted">
+                                {{ __('Logged in as') }} <strong>{{ auth()->user()->name }}</strong>.
+                            </p>
+                        @endauth
+                    </div>
+                @endif
 
                 <div class="d-flex justify-content-between mt-4">
                     <a href="{{ route('products.index') }}" class="btn btn-secondary">

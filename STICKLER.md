@@ -136,6 +136,16 @@ Make sure you have all this covered:
 
 Public user authentication allows customers to create an account, log in, manage their profile, and access a protected account dashboard. The authentication flow integrates with the cart system so guest carts are preserved when a user logs in or registers.
 
+### Controlling public customer authentication
+
+Public customer authentication is enabled by default for compatibility. To disable public login, registration, and customer account routes, set the following in `.env`:
+
+```dotenv
+ST_ENABLE_PUBLIC_LOGIN=false
+```
+
+Omit this setting or set it to `true` to keep public authentication enabled. Disabling it does not affect the Filament admin login, cart, or guest checkout. Because this setting controls route registration, rebuild Laravel's route cache after changing it in an environment that uses route caching (run `php artisan route:clear` followed by `php artisan route:cache`).
+
 ### Registration and login
 
 - `RegisteredUserController` (`app/Http/Controllers/Auth`) handles user registration. The registration form includes a terms-of-service checkbox and is protected by a honeypot and rate limiting (3 attempts per minute).

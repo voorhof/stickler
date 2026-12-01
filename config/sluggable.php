@@ -21,6 +21,7 @@ return [
      * The model's excluded values for slug generation.
      */
     'excluded_from_slug' => [
+        'account',
         'admin',
         'algemene-voorwaarden',
         'brandbook',

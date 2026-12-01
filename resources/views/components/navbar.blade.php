@@ -28,18 +28,20 @@
             </a>
 
             {{-- User dashboard --}}
-            <a
-                href="{{ route('account.dashboard') }}"
-                @class([
-                    'nav-link position-relative me-4',
-                    'active' => request()->routeIs('account.*'),
-                ])
-                aria-label="{{ __('Dashboard') }}"
-            >
-                <span class="fs-4">
-                    <x-icons.person-circle />
-                </span>
-            </a>
+            @if (config('stickler.options.enable_public_login'))
+                <a
+                    href="{{ route('account.dashboard') }}"
+                    @class([
+                        'nav-link position-relative me-4',
+                        'active' => request()->routeIs('account.*'),
+                    ])
+                    aria-label="{{ __('Dashboard') }}"
+                >
+                    <span class="fs-4">
+                        <x-icons.person-circle />
+                    </span>
+                </a>
+            @endif
 
             {{-- Offcanvas toggler --}}
             <button

@@ -50,4 +50,18 @@ return [
         'instagram' => env('ST_SOCIAL_INSTAGRAM', ''),
         'linkedin' => env('ST_SOCIAL_LINKEDIN', ''),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Options
+    |--------------------------------------------------------------------------
+    |
+    | Optional implementation-specific application requirements.
+    | These options are used to switch on/off certain application features.
+    |
+    */
+
+    'options' => [
+        'enable_public_login' => env('ST_ENABLE_PUBLIC_LOGIN', true),
+    ],
 ];
