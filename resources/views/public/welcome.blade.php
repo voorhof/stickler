@@ -77,21 +77,25 @@
                         </a>
                     </div>
 
-                    <div class="card">
-                        <a href="{{ route('cart.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.cart /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Cart') }}</h2>
-                            <p class="small text-body-secondary">{{ __('Cart Items') }}</p>
-                        </a>
-                    </div>
+                    @if (config('stickler.options.enable_shopping_cart'))
+                        <div class="card">
+                            <a href="{{ route('cart.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.cart /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Cart') }}</h2>
+                                <p class="small text-body-secondary">{{ __('Cart Items') }}</p>
+                            </a>
+                        </div>
+                    @endif
 
-                    <div class="card">
-                        <a href="{{ route('account.dashboard') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.person-circle /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Account') }}</h2>
-                            <p class="small text-body-secondary">{{ __('Dashboard') }}</p>
-                        </a>
-                    </div>
+                    @if (config('stickler.options.enable_public_login'))
+                        <div class="card">
+                            <a href="{{ route('account.dashboard') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.person-circle /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Account') }}</h2>
+                                <p class="small text-body-secondary">{{ __('Dashboard') }}</p>
+                            </a>
+                        </div>
+                    @endif
 
                     <div class="card">
                         <a href="{{ route('contact.index') }}" class="card-body text-decoration-none">

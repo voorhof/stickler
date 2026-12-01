@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/home', '/');
 Route::redirect('/welcome', '/');
 
-// User account routes
-Route::redirect('/account', '/account/dashboard');
-Route::redirect('/dashboard', '/account/dashboard');
+if (config('stickler.options.enable_public_login')) {
+    // User account routes
+    Route::redirect('/account', '/account/dashboard');
+    Route::redirect('/dashboard', '/account/dashboard');
+}

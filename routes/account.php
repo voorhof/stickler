@@ -18,10 +18,12 @@ Route::post('/profile', [AccountController::class, 'updateProfile'])
 Route::delete('/profile', [AccountController::class, 'destroyProfile'])
     ->name('profile.destroy');
 
-/**
- * User order history
- */
-Route::get('/orders', [AccountController::class, 'orders'])
-    ->name('orders.index');
-Route::get('/orders/{order}', [AccountController::class, 'order'])
-    ->name('orders.show');
+if (config('stickler.options.enable_shopping_cart')) {
+    /**
+     * User order history
+     */
+    Route::get('/orders', [AccountController::class, 'orders'])
+        ->name('orders.index');
+    Route::get('/orders/{order}', [AccountController::class, 'order'])
+        ->name('orders.show');
+}

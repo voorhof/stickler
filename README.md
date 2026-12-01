@@ -17,8 +17,8 @@ A lightweight version of this starter kit, without the e-commerce building block
 Stickler is a production-ready Laravel starter kit for building content-driven websites and bespoke web applications. It combines a well-designed front-end framework with a powerful Filament CMS, enabling a new project to get off the ground quickly whilst all the essential components are already in place.
 
 - **Filament 5 admin panel** — user management, navigation, notifications, soft-delete workflows, reusable form schemas and table definitions, resizable columns, and business-hours management.
-- **E-commerce building blocks** — products with variants (option types, options, SKU, stock and price per variant), categories, orders, a public cart with navbar badge, real-time stock validation, concurrency-safe inventory reservations, and a complete hosted checkout flow powered by Mollie payments.
-- **User authentication** — registration, login, password reset, email verification, protected account dashboard, and automatic guest cart merge on login.
+- **E-commerce building blocks** — products with variants (option types, options, SKU, stock and price per variant), categories, orders, a public cart with navbar badge, real-time stock validation, concurrency-safe inventory reservations, and a complete hosted checkout flow powered by Mollie payments. Public shopping is enabled by default and can be disabled with `ST_ENABLE_SHOPPING_CART=false`; Mollie webhooks remain available to process payments for existing orders.
+- **User authentication** — registration, login, password reset, email verification, protected account dashboard, and automatic guest cart merge on login. Public customer authentication is enabled by default and can be disabled with `ST_ENABLE_PUBLIC_LOGIN=false`; this does not affect the Filament admin login.
 - **Content management** — posts and pages with slugs, tags, sorting, localized content, rich text editing, and a custom source-code editor tool.
 - **Media management** — powered by Spatie Media Library, including uploads, image conversions, responsive media support, Filament integration, and scheduled orphaned media cleanup.
 - **Roles & permissions** — user access control, panel access checks, administrative lockout protection, and self-deletion fail-safes.
@@ -42,7 +42,7 @@ Stickler is a production-ready Laravel starter kit for building content-driven w
 ## Quick Install
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.11.1 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler:v1.12.0 --phpunit --no-boost
 ```
 
 Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).

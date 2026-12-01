@@ -78,17 +78,17 @@ The easiest way to install this starter kit is using the [Laravel Installer](htt
 This will set up the project automatically.
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.11.1 --phpunit
+laravel new my-app --using=voorhof/stickler:v1.12.0 --phpunit
 ```
 
-> **Important:** Always specify a version tag (e.g., `v1.11.1`) when using the `--using` flag. Without a version, the Laravel installer will check out the development branch (`dev-main`) instead of the latest stable release.
+> **Important:** Always specify a version tag (e.g., `v1.12.0`) when using the `--using` flag. Without a version, the Laravel installer will check out the development branch (`dev-main`) instead of the latest stable release.
 
 The `--phpunit` flag is required because Stickler already includes Pest. Without it, the Laravel installer will attempt to install Pest again and run the `pest-plugin-drift` migration tool, which may modify the existing test files.
 
 At the end of the installation, the Laravel installer may prompt you with interactive Laravel Boost questions. Boost is already pre-configured for Stickler via `boost.json`, so you can simply accept the defaults by pressing Enter on each prompt. If you prefer to skip these prompts entirely, use the `--no-boost` flag:
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.11.1 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler:v1.12.0 --phpunit --no-boost
 ```
 
 After installation, update the variables, such as `APP_NAME` and `APP_URL`, in the `.env` file so that they match your environment.
@@ -114,7 +114,7 @@ You can log in to the Filament admin dashboard via `/admin` using the login deta
 You may also install Stickler manually by cloning the repository and running the following commands:
 
 ```bash
-git clone --branch v1.11.1 https://github.com/voorhof/stickler.git my-app
+git clone --branch v1.12.0 https://github.com/voorhof/stickler.git my-app
 cd my-app
 composer install
 cp .env.example .env
@@ -135,6 +135,16 @@ Make sure you have all this covered:
 ## User Authentication
 
 Public user authentication allows customers to create an account, log in, manage their profile, and access a protected account dashboard. The authentication flow integrates with the cart system so guest carts are preserved when a user logs in or registers.
+
+### Controlling public customer authentication
+
+Public customer authentication is enabled by default for compatibility. To disable public login, registration, and customer account routes, set the following in `.env`:
+
+```dotenv
+ST_ENABLE_PUBLIC_LOGIN=false
+```
+
+Omit this setting or set it to `true` to keep public authentication enabled. Disabling it does not affect the Filament admin login, cart, or guest checkout. Because this setting controls route registration, rebuild Laravel's route cache after changing it in an environment that uses route caching (run `php artisan route:clear` followed by `php artisan route:cache`).
 
 ### Registration and login
 
@@ -188,6 +198,16 @@ All authentication views are located in `resources/views/auth/` and use the `<x-
 ## Payment and Checkout
 
 Stickler includes a complete checkout and payment lifecycle integrating a database-backed cart, customer address collection, hosted payment gateway redirects, asynchronous webhook synchronization, and customer email notifications.
+
+### Controlling public shopping
+
+Public shopping is enabled by default. To disable the public cart, checkout, order confirmation, and customer order-history routes and storefront controls, set the following in `.env`:
+
+```dotenv
+ST_ENABLE_SHOPPING_CART=false
+```
+
+Omit this setting or set it to `true` to keep public shopping enabled. Disabling it does not delete existing orders or disable the Mollie payment webhook, which remains available to process updates for in-flight orders. Because this setting controls route registration, rebuild Laravel's route cache after changing it in an environment that uses route caching (run `php artisan route:clear` followed by `php artisan route:cache`).
 
 ### Checkout Flow
 

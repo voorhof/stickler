@@ -25,16 +25,18 @@
                 </div>
             @endif
 
-            @guest
-                <div class="mb-4">
-                    <p class="text-muted">
-                        {{ __('Already have an account?') }}
-                        <a href="{{ route('login') }}">{{ __('Log in') }}</a>
-                        {{ __('or') }}
-                        <a href="{{ route('register') }}">{{ __('create an account to track your order') }}</a>.
-                    </p>
-                </div>
-            @endguest
+            @if (config('stickler.options.enable_public_login'))
+                @guest
+                    <div class="mb-4">
+                        <p class="text-muted">
+                            {{ __('Already have an account?') }}
+                            <a href="{{ route('login') }}">{{ __('Log in') }}</a>
+                            {{ __('or') }}
+                            <a href="{{ route('register') }}">{{ __('create an account to track your order') }}</a>.
+                        </p>
+                    </div>
+                @endguest
+            @endif
 
             <div class="row">
                 {{-- Cart Summary --}}

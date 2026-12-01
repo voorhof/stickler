@@ -63,21 +63,25 @@
                 href="{{ route('products.index') }}"
             >{{ __('Products') }}</a>
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('cart.index'),
-                ])
-                href="{{ route('cart.index') }}"
-            >{{ __('Cart') }}</a>
+            @if (config('stickler.options.enable_shopping_cart'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('cart.index'),
+                    ])
+                    href="{{ route('cart.index') }}"
+                >{{ __('Cart') }}</a>
+            @endif
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('account.*'),
-                ])
-                href="{{ route('account.dashboard') }}"
-            >{{ __('Account') }}</a>
+            @if (config('stickler.options.enable_public_login'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('account.*'),
+                    ])
+                    href="{{ route('account.dashboard') }}"
+                >{{ __('Account') }}</a>
+            @endif
 
             <a
                 @class([
@@ -141,16 +145,56 @@
                 </ul>
             </div>
 
-            {{-- Logout modal trigger --}}
-            @auth
-                <button
-                    class="nav-link link-body-emphasis text-uppercase text-start"
-                    data-toggle="modal"
-                    data-target="#logoutModal"
-                >
-                    {{ __('Log out') }}
-                </button>
-            @endauth
+            @if (config('stickler.options.enable_public_login'))
+                @auth
+                    {{-- Logout modal trigger --}}
+                    <button
+                        class="nav-link link-body-emphasis text-uppercase text-start"
+                        data-toggle="modal"
+                        data-target="#logoutModal"
+                    >
+                        {{ __('Log out') }}
+                    </button>
+
+                    {{-- Logout modal --}}
+                    @pushonce('modals-bottom')
+                        <div
+                            class="modal fade"
+                            id="logoutModal"
+                            tabindex="-1"
+                            role="dialog"
+                            aria-labelledby="logoutModalLabel"
+                            aria-hidden="true"
+                        >
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <div class="modal-title fs-5" id="logoutModalLabel">
+                                            @lang('Are you sure you want to logout?')
+                                        </div>
+                                        <button
+                                            type="button"
+                                            class="btn-close"
+                                            data-dismiss="modal"
+                                            aria-label="Close"
+                                        ></button>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                                            @lang(__('No'))
+                                        </button>
+
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            <x-csrf-input />
+                                            <x-form.button variant="primary" :value="__('Log out')" />
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endpushonce
+                @endauth
+            @endif
         </nav>
 
         <div class="c-offcanvas__footer">
@@ -193,41 +237,6 @@
         </div>
     </div>
 </div>
-
-{{-- Logout modal --}}
-@auth
-    @pushonce('modals-bottom')
-        <div
-            class="modal fade"
-            id="logoutModal"
-            tabindex="-1"
-            role="dialog"
-            aria-labelledby="logoutModalLabel"
-            aria-hidden="true"
-        >
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <div class="modal-title fs-5" id="logoutModalLabel">
-                            @lang('Are you sure you want to logout?')
-                        </div>
-                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">
-                            @lang(__('No'))
-                        </button>
-
-                        <form method="POST" action="{{ route('logout') }}">
-                            <x-csrf-input />
-                            <x-form.button variant="primary" :value="__('Log out')" />
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    @endpushonce
-@endauth
 
 @push('scripts-body-bottom')
     {{-- Theme switcher icons --}}

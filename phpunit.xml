@@ -34,5 +34,7 @@
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="RESPONSE_CACHE_ENABLED" value="false"/>
+        <env name="ST_ENABLE_PUBLIC_LOGIN" value="true"/>
+        <env name="ST_ENABLE_SHOPPING_CART" value="true"/>
     </php>
 </phpunit>
