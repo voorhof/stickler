@@ -2,7 +2,7 @@
 
 A Laravel 13 starter kit for applications using Filament 5 and e-commerce building blocks.
 
-Ideal for content-focused websites and bespoke web shops, with a focus on support for the Dutch language and payments for Belgium and the Netherlands via Mollie.  
+Ideal for content-focused websites and bespoke web shops, with a focus on support for the Dutch language and payments for Belgium and the Netherlands via Mollie.
 
 [![🚀 Stickler tests](https://github.com/voorhof/stickler/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/voorhof/stickler/actions/workflows/tests.yml)
 [![Plumb](https://plumbphp.dev/badges/voorhof/stickler/composite.svg)](https://plumbphp.dev/voorhof/stickler)
@@ -10,7 +10,7 @@ Ideal for content-focused websites and bespoke web shops, with a focus on suppor
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 A lightweight version of this starter kit, without the e-commerce building blocks is also available at:  
-[https://github.com/voorhof/stickler-light](https://github.com/voorhof/stickler-light)  
+[https://github.com/voorhof/stickler-light](https://github.com/voorhof/stickler-light)
 
 ## Features
 
@@ -30,15 +30,6 @@ Stickler is a production-ready Laravel starter kit for building content-driven w
 - **Website essentials** — HTML head management via Laravel Head, model-driven sitemap generation, robots.txt support, opening hours, and cookie consent.
 - **Developer experience** — Laravel Boost AI skills, Vite and Sass asset tooling, Pest tests, Laravel Pint code formatting, and comprehensive documentation.
 
-## Documentation
-
-| File | Description |
-|------|-------------|
-| [STICKLER.md](STICKLER.md) | Starter kit overview, project structure, installation, authentication, payment and checkout, and the production deployment checklist. |
-| [FILAMENT.md](FILAMENT.md) | Filament admin panel implementation guide, including resources, plugins, store management, and page views. |
-| [COMPOSER_PACKAGES.md](COMPOSER_PACKAGES.md) | Composer package dependencies and their roles in the application. |
-| [NODE_MODULES.md](NODE_MODULES.md) | Node.js package dependencies for frontend asset building. |
-
 ## Quick Install
 
 ```bash
@@ -46,6 +37,32 @@ laravel new my-app --using=voorhof/stickler:v1.12.2 --phpunit --no-boost
 ```
 
 Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).
+
+## Documentation
+
+| File | Description |
+|------|-------------|
+| [STICKLER.md](STICKLER.md) | Starter kit overview, project structure, installation, authentication, payment and checkout, and the production deployment checklist. |
+| [FILAMENT.md](FILAMENT.md) | Filament admin panel implementation guide, including resources, plugins, store management, and page views. |
+| [COMPOSER_PACKAGES.md](COMPOSER_PACKAGES.md) | Composer package dependencies and their roles in the application. |
+| [NODE_MODULES.md](NODE_MODULES.md) | Node.js package dependencies for frontend asset building. | 
+| [ADMIN-MANUAL.md](ADMIN-MANUAL.md) | Complete Stickler administrator guide in Dutch and English (Dutch first). |
+| [ADMIN-MANUAL.pdf](ADMIN-MANUAL.pdf) | Printable PDF of the complete bilingual administrator guide. |
+
+### Regenerating the administrator manual PDF
+
+After changing `ADMIN-MANUAL.md` or its print stylesheet, regenerate the PDF from the repository root with:
+
+```sh
+php scripts/render-admin-manual.php
+```
+
+The renderer uses the installed Composer dependencies and Google Chrome, then overwrites `ADMIN-MANUAL.pdf`. By default, it looks for Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe`. If Chrome is installed elsewhere, set `CHROME_PATH` to the full path of `chrome.exe` before running the command. In PowerShell, for example:
+
+```powershell
+$env:CHROME_PATH = 'D:\Apps\Chrome\chrome.exe'
+php scripts/render-admin-manual.php
+```
 
 ## Security Vulnerabilities
 

@@ -23,3 +23,13 @@ Route::middleware(['can:edit settings'])->group(function () {
     Route::post('/sitemap/generate', SitemapController::class)
         ->name('sitemap.generate');
 });
+
+// Admin manual download
+Route::middleware(['can:access brandbook'])->group(function () {
+    Route::get('/manual/download', function () {
+        $manualPath = base_path('ADMIN-MANUAL.pdf');
+        abort_unless(is_file($manualPath), 404);
+
+        return response()->download($manualPath, 'STICKLER-ADMIN-MANUAL.pdf');
+    })->name('manual.download');
+});
