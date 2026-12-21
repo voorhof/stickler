@@ -25,7 +25,7 @@ Route::middleware(['can:edit settings'])->group(function () {
 });
 
 // Admin manual download
-Route::middleware(['can:access brandbook'])->group(function () {
+Route::middleware(['can:access admin'])->group(function () {
     Route::get('/manual/download', function () {
         $manualPath = base_path('ADMIN-MANUAL.pdf');
         abort_unless(is_file($manualPath), 404);
