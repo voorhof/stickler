@@ -4,6 +4,22 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Plugins\BusinessHoursPlugin;
+use App\Filament\Resources\Activities\ActivityResource;
+use App\Filament\Resources\Carts\CartResource;
+use App\Filament\Resources\Categories\CategoryResource;
+use App\Filament\Resources\Media\MediaResource;
+use App\Filament\Resources\Messages\MessageResource;
+use App\Filament\Resources\Orders\OrderResource;
+use App\Filament\Resources\Pages\PageResource;
+use App\Filament\Resources\PageViews\PageViewResource;
+use App\Filament\Resources\Permissions\PermissionsResource;
+use App\Filament\Resources\Posts\PostResource;
+use App\Filament\Resources\Products\ProductResource;
+use App\Filament\Resources\ProductVariantOptionTypes\ProductVariantOptionTypeResource;
+use App\Filament\Resources\Projects\ProjectResource;
+use App\Filament\Resources\Roles\RoleResource;
+use App\Filament\Resources\Tags\TagResource;
+use App\Filament\Resources\Users\UserResource;
 use App\Http\Middleware\SetLocaleFromUserPreference;
 use Asmit\ResizedColumn\ResizedColumnPlugin;
 use Filament\Actions\Action;
@@ -29,6 +45,11 @@ class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
     {
+        $shopManagementEnabled = config('stickler.options.enable_shop_management');
+        $blogManagementEnabled = config('stickler.options.enable_blog_management');
+        $projectManagementEnabled = config('stickler.options.enable_project_management');
+        $pageManagementEnabled = config('stickler.options.enable_page_management');
+
         return $panel
             ->default()
             ->id('admin')
@@ -64,7 +85,36 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Amber,
             ])
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
+            ->resources([
+                ActivityResource::class,
+                CategoryResource::class,
+                MediaResource::class,
+                MessageResource::class,
+                PageViewResource::class,
+                PermissionsResource::class,
+                RoleResource::class,
+                TagResource::class,
+                UserResource::class,
+
+                ...($shopManagementEnabled ? [
+                    CartResource::class,
+                    OrderResource::class,
+                    ProductResource::class,
+                    ProductVariantOptionTypeResource::class,
+                ] : []),
+
+                ...($pageManagementEnabled ? [
+                    PageResource::class,
+                ] : []),
+
+                ...($blogManagementEnabled ? [
+                    PostResource::class,
+                ] : []),
+
+                ...($projectManagementEnabled ? [
+                    ProjectResource::class,
+                ] : []),
+            ])
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')

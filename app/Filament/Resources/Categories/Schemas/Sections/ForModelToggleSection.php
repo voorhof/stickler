@@ -24,15 +24,19 @@ class ForModelToggleSection
                 Grid::make()->schema([
                     Toggle::make('for_pages')
                         ->label(__('For :model', ['model' => __('Pages')]))
+                        ->visible(config('stickler.options.enable_page_management'))
                         ->columnSpanFull(),
                     Toggle::make('for_posts')
                         ->label(__('For :model', ['model' => __('Blogposts')]))
+                        ->visible(config('stickler.options.enable_blog_management'))
                         ->columnSpanFull(),
                     Toggle::make('for_products')
                         ->label(__('For :model', ['model' => __('Products')]))
+                        ->visible(config('stickler.options.enable_shop_management'))
                         ->columnSpanFull(),
                     Toggle::make('for_projects')
                         ->label(__('For :model', ['model' => __('Projects')]))
+                        ->visible(config('stickler.options.enable_project_management'))
                         ->columnSpanFull(),
                     Select::make('parent_id')
                         ->label(__('Parent category'))

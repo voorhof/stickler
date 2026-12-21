@@ -27,7 +27,7 @@ class PendingOrdersWidget extends StatsOverviewWidget
 
     public static function canView(): bool
     {
-        return Gate::allows('viewAny', Order::class);
+        return Gate::allows('viewAny', Order::class) && config('stickler.options.enable_shop_management');
     }
 
     public static function getStatColor(int $count): string

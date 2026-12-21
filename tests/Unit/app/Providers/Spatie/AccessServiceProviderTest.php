@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\Page;
 use App\Models\Permission;
+use App\Models\Post;
+use App\Models\Project;
 use App\Models\Role;
 use App\Models\User;
 use App\Providers\Spatie\AccessServiceProvider;
@@ -33,6 +36,19 @@ test('super admin role is implicitly granted all permissions via gate before', f
     expect(Gate::forUser($superAdminUser)->allows('non-existent-permission'))->toBeTrue()
         ->and(Gate::forUser($regularUser)->allows('non-existent-permission'))->toBeFalse();
 
+});
+
+test('super admin retains policy access when content management options are disabled', function () {
+    $superAdmin = User::factory()->create();
+    $superAdmin->assignRole(Role::factory()->create(['name' => 'Super Admin']));
+
+    config()->set('stickler.options.enable_blog_management', false);
+    config()->set('stickler.options.enable_project_management', false);
+    config()->set('stickler.options.enable_page_management', false);
+
+    expect(Gate::forUser($superAdmin)->allows('viewAny', Page::class))->toBeTrue()
+        ->and(Gate::forUser($superAdmin)->allows('viewAny', Post::class))->toBeTrue()
+        ->and(Gate::forUser($superAdmin)->allows('viewAny', Project::class))->toBeTrue();
 });
 
 test('viewLogViewer gate requires access logs permission', function () {

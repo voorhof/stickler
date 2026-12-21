@@ -9,6 +9,7 @@ use App\Filament\Resources\Tags\Pages\CreateTag;
 use App\Filament\Resources\Tags\Pages\EditTag;
 use App\Filament\Resources\Tags\Pages\ListTags;
 use App\Models\Media;
+use App\Models\Page;
 use App\Models\Permission;
 use App\Models\Post;
 use App\Models\Project;
@@ -302,6 +303,47 @@ it('hides linked models sections when tag has no linked models', function () {
         ->assertDontSee(__('Linked :model', ['model' => __('Project')]))
         ->assertDontSee(__('Linked :model', ['model' => __('Media')]));
 });
+
+it('hides only the linked section for a disabled content type', function (
+    string $option,
+    string $disabledModelLabel,
+    string $enabledModelLabelOne,
+    string $enabledModelLabelTwo,
+) {
+    config()->set('stickler.options.enable_blog_management', true);
+    config()->set('stickler.options.enable_project_management', true);
+    config()->set('stickler.options.enable_page_management', true);
+    config()->set($option, false);
+
+    $tag = Tag::factory()->create();
+    $tag->pages()->attach(Page::factory()->create());
+    $tag->posts()->attach(Post::factory()->create());
+    $tag->projects()->attach(Project::factory()->create());
+
+    livewire(EditTag::class, ['record' => $tag->getRouteKey()])
+        ->assertDontSee(__('Linked :model', ['model' => __($disabledModelLabel)]))
+        ->assertSee(__('Linked :model', ['model' => __($enabledModelLabelOne)]))
+        ->assertSee(__('Linked :model', ['model' => __($enabledModelLabelTwo)]));
+})->with([
+    'blogposts' => [
+        'stickler.options.enable_blog_management',
+        'Blogposts',
+        'Pages',
+        'Projects',
+    ],
+    'projects' => [
+        'stickler.options.enable_project_management',
+        'Projects',
+        'Blogposts',
+        'Pages',
+    ],
+    'pages' => [
+        'stickler.options.enable_page_management',
+        'Pages',
+        'Blogposts',
+        'Projects',
+    ],
+]);
 
 it('displays linked blogposts section when tag has posts', function () {
     $tag = Tag::factory()->create();
