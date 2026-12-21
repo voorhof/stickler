@@ -5,7 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/voorhof/stickler/compare/v1.12.3...HEAD)
+## [Unreleased](https://github.com/voorhof/stickler/compare/v1.13.0...HEAD)
+
+## [v1.13.0](https://github.com/voorhof/stickler/compare/v1.12.3...v1.13.0) - 2026-12-21
+
+### What's Changed
+
+* Admin user manual & general updates by @voorhof in https://github.com/voorhof/stickler/pull/56
+
+1. Composer & NPM updates
+2. Added admin user manual
+3. Updated Stickler widget with manual download link
+
+**Full Changelog**: https://github.com/voorhof/stickler/compare/v1.12.3...v1.13.0
 
 ## [v1.12.3](https://github.com/voorhof/stickler/compare/v1.12.2...v1.12.3) - 2026-12-17
 
