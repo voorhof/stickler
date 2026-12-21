@@ -64,5 +64,9 @@ return [
     'options' => [
         'enable_public_login' => env('ST_ENABLE_PUBLIC_LOGIN', true),
         'enable_shopping_cart' => env('ST_ENABLE_SHOPPING_CART', true),
+        'enable_shop_management' => env('ST_ENABLE_SHOP_MANAGEMENT', true),
+        'enable_blog_management' => env('ST_ENABLE_BLOG_MANAGEMENT', true),
+        'enable_project_management' => env('ST_ENABLE_PROJECT_MANAGEMENT', true),
+        'enable_page_management' => env('ST_ENABLE_PAGE_MANAGEMENT', true),
     ],
 ];

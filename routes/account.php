@@ -18,7 +18,7 @@ Route::post('/profile', [AccountController::class, 'updateProfile'])
 Route::delete('/profile', [AccountController::class, 'destroyProfile'])
     ->name('profile.destroy');
 
-if (config('stickler.options.enable_shopping_cart')) {
+if (config('stickler.options.enable_shopping_cart') && config('stickler.options.enable_shop_management')) {
     /**
      * User order history
      */

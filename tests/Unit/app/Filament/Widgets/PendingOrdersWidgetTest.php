@@ -67,6 +67,13 @@ describe('authorization', function () {
         livewire(PendingOrdersWidget::class)
             ->assertForbidden();
     });
+
+    it('denies access when shop management is disabled', function () {
+        config()->set('stickler.options.enable_shop_management', false);
+
+        livewire(PendingOrdersWidget::class)
+            ->assertForbidden();
+    });
 });
 
 describe('color logic', function () {

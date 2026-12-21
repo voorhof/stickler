@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\Permission;
+use App\Models\Project;
 use App\Models\User;
 use App\Policies\ProjectPolicy;
+use Illuminate\Support\Facades\Gate;
 
 beforeEach(function () {
     $this->policy = new ProjectPolicy;
@@ -28,4 +30,18 @@ test('project policy delegates all methods to base policy', function () {
         ->and($this->policy->restore($user))->toBeTrue()
         ->and($this->policy->forceDeleteAny($user))->toBeTrue()
         ->and($this->policy->forceDelete($user))->toBeTrue();
+});
+
+test('project management setting denies a permitted user when disabled', function () {
+    Permission::firstOrCreate(['name' => 'view projects']);
+    $user = User::factory()->create();
+    $user->givePermissionTo('view projects');
+
+    config()->set('stickler.options.enable_project_management', true);
+
+    expect(Gate::forUser($user)->allows('viewAny', Project::class))->toBeTrue();
+
+    config()->set('stickler.options.enable_project_management', false);
+
+    expect(Gate::forUser($user)->allows('viewAny', Project::class))->toBeFalse();
 });

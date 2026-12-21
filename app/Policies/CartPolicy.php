@@ -2,4 +2,4 @@
 
 namespace App\Policies;
 
-class CartPolicy extends BasePolicy {}
+class CartPolicy extends ShopManagementPolicy {}
