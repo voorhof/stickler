@@ -36,7 +36,10 @@ describe('sitemap generator', function () {
         $user->permissions()->attach($permission);
         $this->actingAs($user);
 
-        livewire(SticklerWidget::class)->assertSee(__('Generate sitemap'));
+        livewire(SticklerWidget::class)
+            ->assertSee(__('Generate sitemap'))
+            ->assertSeeHtml('<form method="POST" action="'.route('filament.admin.sitemap.generate').'">')
+            ->assertSeeHtml('type="submit"');
     });
 
     it('hides the sitemap generator when not permitted', function () {
