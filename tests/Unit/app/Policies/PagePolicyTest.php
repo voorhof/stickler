@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\Page;
 use App\Models\Permission;
 use App\Models\User;
 use App\Policies\PagePolicy;
+use Illuminate\Support\Facades\Gate;
 
 beforeEach(function () {
     $this->policy = new PagePolicy;
@@ -28,4 +30,18 @@ test('page policy delegates all methods to base policy', function () {
         ->and($this->policy->restore($user))->toBeTrue()
         ->and($this->policy->forceDeleteAny($user))->toBeTrue()
         ->and($this->policy->forceDelete($user))->toBeTrue();
+});
+
+test('page management setting denies a permitted user when disabled', function () {
+    Permission::firstOrCreate(['name' => 'view pages']);
+    $user = User::factory()->create();
+    $user->givePermissionTo('view pages');
+
+    config()->set('stickler.options.enable_page_management', true);
+
+    expect(Gate::forUser($user)->allows('viewAny', Page::class))->toBeTrue();
+
+    config()->set('stickler.options.enable_page_management', false);
+
+    expect(Gate::forUser($user)->allows('viewAny', Page::class))->toBeFalse();
 });

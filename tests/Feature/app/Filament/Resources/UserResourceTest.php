@@ -8,6 +8,7 @@ use App\Filament\Actions\SoftDeleteAction;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Models\Order;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -520,4 +521,17 @@ it('enables the role select when editing an admin user and another admin exists'
 
     livewire(EditUser::class, ['record' => $secondAdmin->getRouteKey()])
         ->assertFormFieldEnabled('roles');
+});
+
+it('hides linked orders when shop management is disabled', function () {
+    $user = User::factory()->create();
+    Order::factory()->for($user)->create();
+
+    livewire(EditUser::class, ['record' => $user->getRouteKey()])
+        ->assertSee(__('Linked :model', ['model' => __('Orders')]));
+
+    config()->set('stickler.options.enable_shop_management', false);
+
+    livewire(EditUser::class, ['record' => $user->getRouteKey()])
+        ->assertDontSee(__('Linked :model', ['model' => __('Orders')]));
 });

@@ -108,7 +108,7 @@ beforeEach(function () {
         'view roles',
         'create posts',
         'view posts',
-        'read messages',
+        'view messages',
         'update messages',
     ])->map(fn (string $name): Permission => Permission::create(['name' => $name]));
 

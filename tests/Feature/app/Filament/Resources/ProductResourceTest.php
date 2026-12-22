@@ -366,7 +366,11 @@ it('can create a product with variants', function () {
 });
 
 it('can edit a product with variants', function () {
-    $product = Product::factory()->create();
+    $product = Product::factory()->create([
+        'price' => 49.99,
+        'discount_price' => null,
+        'is_discounted' => false,
+    ]);
     $colorType = App\Models\ProductVariantOptionType::factory()->create(['name' => 'Size']);
     $largeOption = App\Models\ProductVariantOption::factory()->create([
         'product_variant_option_type_id' => $colorType->id,

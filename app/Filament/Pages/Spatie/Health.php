@@ -6,6 +6,7 @@ use App\Filament\Actions\Laravel\OptimizeAction;
 use App\Filament\Actions\Laravel\OptimizeClearAction;
 use App\Filament\Actions\Spatie\ClearResponseCacheAction;
 use App\Filament\Actions\Spatie\HealthCheckAction;
+use App\Filament\Actions\Spatie\PauseHealthCheckAction;
 use BackedEnum;
 use Filament\Pages\Page;
 use Filament\Support\Icons\Heroicon;
@@ -57,6 +58,7 @@ class Health extends Page
             OptimizeClearAction::make(),
             ClearResponseCacheAction::make(),
             HealthCheckAction::make(),
+            PauseHealthCheckAction::make(),
         ];
     }
 }

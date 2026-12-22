@@ -2,4 +2,4 @@
 
 namespace App\Policies;
 
-class OrderPolicy extends BasePolicy {}
+class OrderPolicy extends ShopManagementPolicy {}

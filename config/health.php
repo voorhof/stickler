@@ -69,7 +69,7 @@ return [
         'only_on_failure' => true,
 
         'mail' => [
-            'to' => env('PP_ADMIN_EMAIL', 'hello@example.com'),
+            'to' => env('ST_ADMIN_EMAIL', 'hello@example.com'),
 
             'from' => [
                 'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),

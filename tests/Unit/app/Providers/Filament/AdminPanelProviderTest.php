@@ -4,6 +4,15 @@
 
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Plugins\BusinessHoursPlugin;
+use App\Filament\Resources\Carts\CartResource;
+use App\Filament\Resources\Categories\CategoryResource;
+use App\Filament\Resources\Messages\MessageResource;
+use App\Filament\Resources\Orders\OrderResource;
+use App\Filament\Resources\Pages\PageResource;
+use App\Filament\Resources\Posts\PostResource;
+use App\Filament\Resources\Products\ProductResource;
+use App\Filament\Resources\ProductVariantOptionTypes\ProductVariantOptionTypeResource;
+use App\Filament\Resources\Projects\ProjectResource;
 use App\Http\Middleware\SetLocaleFromUserPreference;
 use App\Models\Permission;
 use App\Models\Role;
@@ -109,11 +118,22 @@ test('it configures resized column plugin', function () {
 });
 
 test('it configures filament business hours plugin', function () {
+    config()->set('stickler.options.enable_opening_hours', true);
+
     $provider = new AdminPanelProvider(app());
     $panel = $provider->panel(new Panel);
 
     expect($panel->hasPlugin('filament-business-hours'))->toBeTrue()
         ->and($panel->getPlugin('filament-business-hours'))->toBeInstanceOf(BusinessHoursPlugin::class);
+});
+
+test('it does not register the business hours plugin when opening hours are disabled', function () {
+    config()->set('stickler.options.enable_opening_hours', false);
+
+    $provider = new AdminPanelProvider(app());
+    $panel = $provider->panel(new Panel);
+
+    expect($panel->hasPlugin('filament-business-hours'))->toBeFalse();
 });
 
 test('it registers render hooks on boot', function () {
@@ -124,14 +144,104 @@ test('it registers render hooks on boot', function () {
     expect(FilamentView::hasRenderHook(PanelsRenderHook::SCRIPTS_BEFORE))->toBeTrue();
 });
 
-test('it configures resource, page, and widget discovery paths', function () {
+test('it registers shop resources and discovers pages and widgets', function () {
+    config()->set('stickler.options.enable_shop_management', true);
+    config()->set('stickler.options.enable_contact_messages', true);
+
     $provider = new AdminPanelProvider(app());
     $panel = $provider->panel(new Panel);
 
-    expect($panel->getResourceDirectories())->toContain(app_path('Filament/Resources'))
+    expect($panel->getResources())->toContain(
+        CartResource::class,
+        CategoryResource::class,
+        OrderResource::class,
+        ProductResource::class,
+        ProductVariantOptionTypeResource::class,
+        MessageResource::class,
+    )
         ->and($panel->getPageDirectories())->toContain(app_path('Filament/Pages'))
         ->and($panel->getWidgetDirectories())->toContain(app_path('Filament/Widgets'));
 });
+
+test('it does not register shop resources when shop management is disabled', function () {
+    config()->set('stickler.options.enable_shop_management', false);
+
+    $provider = new AdminPanelProvider(app());
+    $panel = $provider->panel(new Panel);
+
+    expect($panel->getResources())->not->toContain(
+        CartResource::class,
+        OrderResource::class,
+        ProductResource::class,
+        ProductVariantOptionTypeResource::class,
+    )
+        ->and($panel->getResources())->toContain(
+            CategoryResource::class,
+            PageResource::class,
+            PostResource::class,
+            ProjectResource::class,
+        );
+});
+
+test('it does not register the message resource when contact messages are disabled', function () {
+    config()->set('stickler.options.enable_contact_messages', false);
+
+    $provider = new AdminPanelProvider(app());
+    $panel = $provider->panel(new Panel);
+
+    expect($panel->getResources())->not->toContain(MessageResource::class);
+});
+
+test('it registers content resources when management options are enabled', function () {
+    config()->set('stickler.options.enable_blog_management', true);
+    config()->set('stickler.options.enable_project_management', true);
+    config()->set('stickler.options.enable_page_management', true);
+
+    $panel = new AdminPanelProvider(app())->panel(new Panel);
+
+    expect($panel->getResources())->toContain(
+        PageResource::class,
+        PostResource::class,
+        ProjectResource::class,
+    );
+});
+
+test('it excludes only the content resource disabled by its management option', function (
+    string $option,
+    string $disabledResource,
+    string $enabledResourceOne,
+    string $enabledResourceTwo,
+) {
+    config()->set('stickler.options.enable_blog_management', true);
+    config()->set('stickler.options.enable_project_management', true);
+    config()->set('stickler.options.enable_page_management', true);
+    config()->set($option, false);
+
+    $panel = new AdminPanelProvider(app())->panel(new Panel);
+
+    expect($panel->getResources())
+        ->not->toContain($disabledResource)
+        ->and($panel->getResources())->toContain($enabledResourceOne, $enabledResourceTwo);
+})->with([
+    'pages' => [
+        'stickler.options.enable_page_management',
+        PageResource::class,
+        PostResource::class,
+        ProjectResource::class,
+    ],
+    'blogposts' => [
+        'stickler.options.enable_blog_management',
+        PostResource::class,
+        PageResource::class,
+        ProjectResource::class,
+    ],
+    'projects' => [
+        'stickler.options.enable_project_management',
+        ProjectResource::class,
+        PageResource::class,
+        PostResource::class,
+    ],
+]);
 
 test('it configures brand logo', function () {
     $provider = new AdminPanelProvider(app());

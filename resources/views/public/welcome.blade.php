@@ -45,39 +45,47 @@
                 </h1>
 
                 <div class="c-welcome-grid">
-                    <div class="card">
-                        <a href="{{ route('posts.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.pen /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Blogposts') }}</h2>
-                            <p class="small text-body-secondary">{{ __('Read our latest articles') }}</p>
-                        </a>
-                    </div>
+                    @if (config('stickler.options.enable_blog_management'))
+                        <div class="card">
+                            <a href="{{ route('posts.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.pen /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Blogposts') }}</h2>
+                                <p class="small text-body-secondary">{{ __('Read our latest articles') }}</p>
+                            </a>
+                        </div>
+                    @endif
 
-                    <div class="card">
-                        <a href="{{ route('projects.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.book /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Projects') }}</h2>
-                            <p class="small text-body-secondary">{{ __('Explore our work') }}</p>
-                        </a>
-                    </div>
+                    @if (config('stickler.options.enable_project_management'))
+                        <div class="card">
+                            <a href="{{ route('projects.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.book /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Projects') }}</h2>
+                                <p class="small text-body-secondary">{{ __('Explore our work') }}</p>
+                            </a>
+                        </div>
+                    @endif
 
-                    <div class="card">
-                        <a href="{{ route('pages.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.file-earmark /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Pages') }}</h2>
-                            <p class="small text-body-secondary">{{ __('Browse all pages') }}</p>
-                        </a>
-                    </div>
+                    @if (config('stickler.options.enable_page_management'))
+                        <div class="card">
+                            <a href="{{ route('pages.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.file-earmark /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Pages') }}</h2>
+                                <p class="small text-body-secondary">{{ __('Browse all pages') }}</p>
+                            </a>
+                        </div>
+                    @endif
 
-                    <div class="card">
-                        <a href="{{ route('products.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.handbag /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Products') }}</h2>
-                            <p class="small text-body-secondary">{{ __('Discover our products') }}</p>
-                        </a>
-                    </div>
+                    @if (config('stickler.options.enable_shop_management'))
+                        <div class="card">
+                            <a href="{{ route('products.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.handbag /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Products') }}</h2>
+                                <p class="small text-body-secondary">{{ __('Discover our products') }}</p>
+                            </a>
+                        </div>
+                    @endif
 
-                    @if (config('stickler.options.enable_shopping_cart'))
+                    @if (config('stickler.options.enable_shopping_cart') && config('stickler.options.enable_shop_management'))
                         <div class="card">
                             <a href="{{ route('cart.index') }}" class="card-body text-decoration-none">
                                 <div class="fs-3"><x-icons.cart /></div>
@@ -105,13 +113,15 @@
                         </a>
                     </div>
 
-                    <div class="card">
-                        <a href="{{ route('brandbook.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.palette2 /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Brandbook') }}</h2>
-                            <p class="small text-body-secondary">{{ __('View our style guide') }}</p>
-                        </a>
-                    </div>
+                    @can('access brandbook')
+                        <div class="card">
+                            <a href="{{ route('brandbook.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.palette2 /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Brandbook') }}</h2>
+                                <p class="small text-body-secondary">{{ __('View our style guide') }}</p>
+                            </a>
+                        </div>
+                    @endcan
                 </div>
             </div>
         </div>

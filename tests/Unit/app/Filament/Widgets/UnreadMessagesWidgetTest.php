@@ -20,7 +20,7 @@ beforeEach(function () {
 
     $permissions = collect([
         'access admin',
-        'read messages',
+        'view messages',
     ])->map(fn (string $name): Permission => Permission::create(['name' => $name]));
 
     $adminRole = Role::factory()->create(['name' => 'Admin']);
@@ -54,6 +54,13 @@ describe('widget display', function () {
 
         livewire(UnreadMessagesWidget::class)
             ->assertSee($expectedUrl);
+    });
+
+    it('does not display when contact messages are disabled', function () {
+        config()->set('stickler.options.enable_contact_messages', false);
+
+        livewire(UnreadMessagesWidget::class)
+            ->assertForbidden();
     });
 });
 

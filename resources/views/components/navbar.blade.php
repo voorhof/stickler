@@ -6,7 +6,7 @@
 
         <div class="d-flex align-items-center">
             {{-- Cart --}}
-            @if (config('stickler.options.enable_shopping_cart'))
+            @if (config('stickler.options.enable_shopping_cart') && config('stickler.options.enable_shop_management'))
                 <a
                     href="{{ route('cart.index') }}"
                     @class([

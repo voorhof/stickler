@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-class OrderItemPolicy extends BasePolicy
+class OrderItemPolicy extends ShopManagementPolicy
 {
     /**
      * {@inheritDoc}

@@ -12,6 +12,7 @@ use App\Models\Category;
 use App\Models\Page;
 use App\Models\Permission;
 use App\Models\Post;
+use App\Models\Project;
 use App\Models\Role;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -282,6 +283,70 @@ it('can edit for_model toggles on a category', function () {
         'for_projects' => true,
     ]);
 });
+
+it('hides category fields, sections, columns, and filters for disabled content types', function (
+    string $option,
+    string $disabledField,
+    string $enabledFieldOne,
+    string $enabledFieldTwo,
+    string $disabledModelLabel,
+    string $enabledModelLabelOne,
+    string $enabledModelLabelTwo,
+) {
+    config()->set('stickler.options.enable_blog_management', true);
+    config()->set('stickler.options.enable_project_management', true);
+    config()->set('stickler.options.enable_page_management', true);
+    config()->set($option, false);
+
+    $category = Category::factory()->create();
+    $category->pages()->attach(Page::factory()->create());
+    $category->posts()->attach(Post::factory()->create());
+    $category->projects()->attach(Project::factory()->create());
+
+    livewire(EditCategory::class, ['record' => $category->getRouteKey()])
+        ->assertFormFieldHidden($disabledField)
+        ->assertFormFieldVisible($enabledFieldOne)
+        ->assertFormFieldVisible($enabledFieldTwo)
+        ->assertDontSee(__('Linked :model', ['model' => __($disabledModelLabel)]))
+        ->assertSee(__('Linked :model', ['model' => __($enabledModelLabelOne)]))
+        ->assertSee(__('Linked :model', ['model' => __($enabledModelLabelTwo)]));
+
+    livewire(ListCategories::class)
+        ->assertTableColumnHidden($disabledField)
+        ->assertTableFilterHidden($disabledField)
+        ->assertTableColumnVisible($enabledFieldOne)
+        ->assertTableFilterVisible($enabledFieldOne)
+        ->assertTableColumnVisible($enabledFieldTwo)
+        ->assertTableFilterVisible($enabledFieldTwo);
+})->with([
+    'pages' => [
+        'stickler.options.enable_page_management',
+        'for_pages',
+        'for_posts',
+        'for_projects',
+        'Pages',
+        'Blogposts',
+        'Projects',
+    ],
+    'blogposts' => [
+        'stickler.options.enable_blog_management',
+        'for_posts',
+        'for_pages',
+        'for_projects',
+        'Blogposts',
+        'Pages',
+        'Projects',
+    ],
+    'projects' => [
+        'stickler.options.enable_project_management',
+        'for_projects',
+        'for_pages',
+        'for_posts',
+        'Projects',
+        'Pages',
+        'Blogposts',
+    ],
+]);
 
 it('logs activity after creating a category', function () {
     livewire(CreateCategory::class)

@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-class ProductVariantPolicy extends BasePolicy
+class ProductVariantPolicy extends ShopManagementPolicy
 {
     /**
      * {@inheritDoc}

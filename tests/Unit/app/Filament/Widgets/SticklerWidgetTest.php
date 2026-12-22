@@ -49,3 +49,23 @@ describe('sitemap generator', function () {
         livewire(SticklerWidget::class)->assertDontSee(__('Generate sitemap'));
     });
 });
+
+describe('brandbook link visibility', function () {
+    it('shows the brandbook link when the user has permission', function () {
+        $user = User::factory()->create();
+        $user->givePermissionTo(Permission::create(['name' => 'access brandbook']));
+        $this->actingAs($user);
+
+        livewire(SticklerWidget::class)
+            ->assertSee(__('Brandbook'))
+            ->assertSeeHtml('href="'.route('brandbook.index').'"');
+    });
+
+    it('hides the brandbook link when the user lacks permission', function () {
+        $this->actingAs(User::factory()->create());
+
+        livewire(SticklerWidget::class)
+            ->assertDontSee(__('Brandbook'))
+            ->assertDontSeeHtml('href="'.route('brandbook.index').'"');
+    });
+});

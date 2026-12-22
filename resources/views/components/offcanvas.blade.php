@@ -31,39 +31,47 @@
                 href="{{ route('welcome.index') }}"
             >{{ __('Home') }}</a>
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('posts.*'),
-                ])
-                href="{{ route('posts.index') }}"
-            >{{ __('Blogposts') }}</a>
+            @if (config('stickler.options.enable_blog_management'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('posts.*'),
+                    ])
+                    href="{{ route('posts.index') }}"
+                >{{ __('Blogposts') }}</a>
+            @endif
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('projects.*'),
-                ])
-                href="{{ route('projects.index') }}"
-            >{{ __('Projects') }}</a>
+            @if (config('stickler.options.enable_project_management'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('projects.*'),
+                    ])
+                    href="{{ route('projects.index') }}"
+                >{{ __('Projects') }}</a>
+            @endif
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('pages.*'),
-                ])
-                href="{{ route('pages.index') }}"
-            >{{ __('Pages') }}</a>
+            @if (config('stickler.options.enable_page_management'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('pages.*'),
+                    ])
+                    href="{{ route('pages.index') }}"
+                >{{ __('Pages') }}</a>
+            @endif
 
-            <a
-                @class([
-                    'nav-link link-body-emphasis text-uppercase',
-                    'active' => request()->routeIs('products.*'),
-                ])
-                href="{{ route('products.index') }}"
-            >{{ __('Products') }}</a>
+            @if (config('stickler.options.enable_shop_management'))
+                <a
+                    @class([
+                        'nav-link link-body-emphasis text-uppercase',
+                        'active' => request()->routeIs('products.*'),
+                    ])
+                    href="{{ route('products.index') }}"
+                >{{ __('Products') }}</a>
+            @endif
 
-            @if (config('stickler.options.enable_shopping_cart'))
+            @if (config('stickler.options.enable_shopping_cart') && config('stickler.options.enable_shop_management'))
                 <a
                     @class([
                         'nav-link link-body-emphasis text-uppercase',

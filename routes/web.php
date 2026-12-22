@@ -29,12 +29,6 @@ Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_reva
         ->name('welcome.index');
 
     /**
-     * BrandbookController routes
-     */
-    Route::get('/brandbook', [BrandbookController::class, 'index'])
-        ->name('brandbook.index');
-
-    /**
      * ContactController routes
      */
     Route::get('/contact', [ContactController::class, 'index'])
@@ -58,36 +52,47 @@ Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_reva
     /**
      * PostController routes
      */
-    Route::get('/posts', [PostController::class, 'index'])
-        ->name('posts.index');
-    Route::get('/posts/{post}', [PostController::class, 'show'])
-        ->name('posts.show');
+    if (config('stickler.options.enable_blog_management')) {
+        Route::get('/posts', [PostController::class, 'index'])
+            ->name('posts.index');
+        Route::get('/posts/{post}', [PostController::class, 'show'])
+            ->name('posts.show');
+    }
 
     /**
      * ProductController routes
      */
-    Route::get('/products', [ProductController::class, 'index'])
-        ->name('products.index');
-    Route::get('/products/{product}', [ProductController::class, 'show'])
-        ->name('products.show');
+    if (config('stickler.options.enable_shop_management')) {
+        Route::get('/products', [ProductController::class, 'index'])
+            ->name('products.index');
+        Route::get('/products/{product}', [ProductController::class, 'show'])
+            ->name('products.show');
+    }
 
     /**
      * ProjectController routes
      */
-    Route::get('/projects', [ProjectController::class, 'index'])
-        ->name('projects.index');
-    Route::get('/projects/{project}', [ProjectController::class, 'show'])
-        ->name('projects.show');
+    if (config('stickler.options.enable_project_management')) {
+        Route::get('/projects', [ProjectController::class, 'index'])
+            ->name('projects.index');
+        Route::get('/projects/{project}', [ProjectController::class, 'show'])
+            ->name('projects.show');
+    }
 });
 
 /**
  * ContactController POST route (rate limited to prevent abuse)
  */
-Route::post('/contact', [ContactController::class, 'store'])
-    ->name('contact.store')
-    ->middleware([HttpLogger::class, ProtectAgainstSpam::class, 'throttle:3,1']);
+if (config('stickler.options.enable_contact_messages')) {
+    Route::post('/contact', [ContactController::class, 'store'])
+        ->name('contact.store')
+        ->middleware([HttpLogger::class, ProtectAgainstSpam::class, 'throttle:3,1']);
+}
 
-if (config('stickler.options.enable_shopping_cart')) {
+/**
+ * Shopping cart and checkout routes
+ */
+if (config('stickler.options.enable_shopping_cart') && config('stickler.options.enable_shop_management')) {
     /**
      * CartController GET route (personal, never cached)
      */
@@ -128,9 +133,11 @@ if (config('stickler.options.enable_shopping_cart')) {
 /**
  * Payment webhook route remains available to process payments for existing orders.
  */
-Route::post('/payment/webhook/mollie', [PaymentWebhookController::class, 'handleMollie'])
-    ->middleware('throttle:30,1')
-    ->name('payment.webhook.mollie');
+if (config('stickler.options.enable_shop_management')) {
+    Route::post('/payment/webhook/mollie', [PaymentWebhookController::class, 'handleMollie'])
+        ->middleware('throttle:30,1')
+        ->name('payment.webhook.mollie');
+}
 
 /**
  * Test route
@@ -146,10 +153,20 @@ if (app()->environment('local')) {
  *
  * PageController routes (!put these routes last!)
  */
-Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
-    Route::get('/pages', [PageController::class, 'index'])
-        ->name('pages.index');
-    Route::get('/{page}', [PageController::class, 'show'])
-        ->where('page', GenerateSlugAction::getExcludedSlugsRegexPattern())
-        ->name('pages.show');
+if (config('stickler.options.enable_page_management')) {
+    Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
+        Route::get('/pages', [PageController::class, 'index'])
+            ->name('pages.index');
+        Route::get('/{page}', [PageController::class, 'show'])
+            ->where('page', GenerateSlugAction::getExcludedSlugsRegexPattern())
+            ->name('pages.show');
+    });
+}
+
+/**
+ * BrandbookController routes
+ */
+Route::middleware(['can:access brandbook'])->group(function () {
+    Route::get('/brandbook', [BrandbookController::class, 'index'])
+        ->name('brandbook.index');
 });

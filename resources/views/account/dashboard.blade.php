@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            @if (config('stickler.options.enable_shopping_cart'))
+            @if (config('stickler.options.enable_shopping_cart') && config('stickler.options.enable_shop_management'))
                 @if ($latestOrders->isNotEmpty())
                     <div class="card my-4">
                         <div class="card-body">

@@ -78,17 +78,17 @@ The easiest way to install this starter kit is using the [Laravel Installer](htt
 This will set up the project automatically.
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.12.2 --phpunit
+laravel new my-app --using=voorhof/stickler:v1.14.0 --phpunit
 ```
 
-> **Important:** Always specify a version tag (e.g., `v1.12.2`) when using the `--using` flag. Without a version, the Laravel installer will check out the development branch (`dev-main`) instead of the latest stable release.
+> **Important:** Always specify a version tag (e.g., `v1.14.0`) when using the `--using` flag. Without a version, the Laravel installer will check out the development branch (`dev-main`) instead of the latest stable release.
 
 The `--phpunit` flag is required because Stickler already includes Pest. Without it, the Laravel installer will attempt to install Pest again and run the `pest-plugin-drift` migration tool, which may modify the existing test files.
 
 At the end of the installation, the Laravel installer may prompt you with interactive Laravel Boost questions. Boost is already pre-configured for Stickler via `boost.json`, so you can simply accept the defaults by pressing Enter on each prompt. If you prefer to skip these prompts entirely, use the `--no-boost` flag:
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.12.2 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler:v1.14.0 --phpunit --no-boost
 ```
 
 After installation, update the variables, such as `APP_NAME` and `APP_URL`, in the `.env` file so that they match your environment.
@@ -114,7 +114,7 @@ You can log in to the Filament admin dashboard via `/admin` using the login deta
 You may also install Stickler manually by cloning the repository and running the following commands:
 
 ```bash
-git clone --branch v1.12.2 https://github.com/voorhof/stickler.git my-app
+git clone --branch v1.14.0 https://github.com/voorhof/stickler.git my-app
 cd my-app
 composer install
 cp .env.example .env
@@ -131,6 +131,23 @@ Make sure you have all this covered:
 - PhpStorm settings (or other editor)
 - update art in public folder (and references to the logo's inside blade views)
 - re-generate llms.txt to fit your project
+
+## Optional feature settings
+
+Optional features are controlled by environment variables in `.env`. Every option below defaults to `true` when omitted.
+
+| Environment variable | What it controls when set to `false` |
+| --- | --- |
+| `ST_ENABLE_PUBLIC_LOGIN` | Public customer registration, login, and account routes. Filament admin login remains available. |
+| `ST_ENABLE_SHOPPING_CART` | Public cart, checkout, order confirmation, and customer order-history routes and controls. The Mollie webhook remains enabled for in-flight orders. |
+| `ST_ENABLE_SHOP_MANAGEMENT` | Filament management of products, categories, carts, orders, and product variants. This is separate from public shopping. |
+| `ST_ENABLE_BLOG_MANAGEMENT` | Blog management and the public blog section. |
+| `ST_ENABLE_PROJECT_MANAGEMENT` | Project management and the public projects section. |
+| `ST_ENABLE_PAGE_MANAGEMENT` | Page management and the public pages section. |
+| `ST_ENABLE_OPENING_HOURS` | The Filament business-hours interface and opening-hours display on the public contact page. |
+| `ST_ENABLE_CONTACT_MESSAGES` | The public contact form and its submission route, plus the Filament Messages resource and unread-messages widget. Contact details remain available. |
+
+These are deployment configuration options, not switches in the admin panel. After changing them, refresh Laravel's configuration cache if used. Options that add or remove routes should also have the route cache rebuilt (`php artisan route:clear` followed by `php artisan route:cache`); restart or redeploy the application so Filament picks up panel changes. The sections below explain public login and shopping behavior in more detail.
 
 ## User Authentication
 
