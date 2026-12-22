@@ -474,7 +474,10 @@ The plugin publishes the following project files:
 - Translations: `lang/vendor/filament-business-hours/`
 - Frontend assets: `public/css/laboiteacode/filament-business-hours/` and `public/js/laboiteacode/filament-business-hours/`
 
-It is registered in `app/Providers/Filament/AdminPanelProvider.php` through the project's `App\Filament\Plugins\BusinessHoursPlugin`, which extends the package plugin. Access is limited to users who have the `edit settings` permission:
+It is registered in `app/Providers/Filament/AdminPanelProvider.php` through the project's `App\Filament\Plugins\BusinessHoursPlugin`, 
+which extends the package plugin. The plugin is only registered when `ST_ENABLE_OPENING_HOURS` is enabled (the default); 
+setting it to `false` also hides opening hours on the public contact page. When enabled, access is limited to users 
+who have the `edit settings` permission:
 
 ```php
 use App\Filament\Plugins\BusinessHoursPlugin;

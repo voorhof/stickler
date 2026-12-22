@@ -30,10 +30,12 @@ Stickler is a production-ready Laravel starter kit for building content-driven w
 - **Website essentials** — HTML head management via Laravel Head, model-driven sitemap generation, robots.txt support, opening hours, and cookie consent.
 - **Developer experience** — Laravel Boost AI skills, Vite and Sass asset tooling, Pest tests, Laravel Pint code formatting, and comprehensive documentation.
 
+Optional features—including shop management, public customer accounts and shopping, content sections, opening hours, and contact messages—can be controlled with `ST_*` environment variables. See [Optional feature settings](STICKLER.md#optional-feature-settings).
+
 ## Quick Install
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.12.2 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler:v1.14.0 --phpunit --no-boost
 ```
 
 Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).
