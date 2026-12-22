@@ -40,11 +40,6 @@ test('it does not match system reserved routes via PageController', function () 
     $contactResponse = $this->get('/contact');
     $contactResponse->assertOk();
     $contactResponse->assertViewIs('public.contact');
-
-    // /brandbook routes to BrandbookController
-    $brandbookResponse = $this->get('/brandbook');
-    $brandbookResponse->assertOk();
-    $brandbookResponse->assertViewIs('public.brandbook');
 });
 
 test('it prevents reserved excluded slug values from matching page route when no system route exists', function () {

@@ -46,6 +46,7 @@ class AdminUserAndRoleSeeder extends Seeder
         Permission::create(['name' => 'access admin', 'created_by_user_id' => $ceo->id, 'updated_by_user_id' => $ceo->id]);
         Permission::create(['name' => 'access telescope', 'created_by_user_id' => $ceo->id, 'updated_by_user_id' => $ceo->id]);
         Permission::create(['name' => 'access health page', 'created_by_user_id' => $ceo->id, 'updated_by_user_id' => $ceo->id]);
+        Permission::create(['name' => 'access brandbook', 'created_by_user_id' => $ceo->id, 'updated_by_user_id' => $ceo->id]);
 
         Permission::create(['name' => 'access settings', 'created_by_user_id' => $ceo->id, 'updated_by_user_id' => $ceo->id]);
         Permission::create(['name' => 'edit settings', 'created_by_user_id' => $ceo->id, 'updated_by_user_id' => $ceo->id]);

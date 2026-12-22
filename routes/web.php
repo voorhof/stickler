@@ -29,12 +29,6 @@ Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_reva
         ->name('welcome.index');
 
     /**
-     * BrandbookController routes
-     */
-    Route::get('/brandbook', [BrandbookController::class, 'index'])
-        ->name('brandbook.index');
-
-    /**
      * ContactController routes
      */
     Route::get('/contact', [ContactController::class, 'index'])
@@ -168,3 +162,11 @@ if (config('stickler.options.enable_page_management')) {
             ->name('pages.show');
     });
 }
+
+/**
+ * BrandbookController routes
+ */
+Route::middleware(['can:access brandbook'])->group(function () {
+    Route::get('/brandbook', [BrandbookController::class, 'index'])
+        ->name('brandbook.index');
+});

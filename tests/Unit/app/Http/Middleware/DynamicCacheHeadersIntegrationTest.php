@@ -4,7 +4,7 @@ use App\Models\Cart;
 use App\Models\User;
 
 test('public routes emit public cache-control headers and vary headers for anonymous guests', function () {
-    $response = $this->get(route('brandbook.index'));
+    $response = $this->get(route('terms.terms'));
 
     $response->assertOk();
     $cacheControl = $response->headers->get('Cache-Control');
@@ -21,7 +21,7 @@ test('public routes emit public cache-control headers and vary headers for anony
 test('public routes emit private cache-control headers without s-maxage for authenticated users', function () {
     $user = User::factory()->create();
 
-    $response = $this->actingAs($user)->get(route('brandbook.index'));
+    $response = $this->actingAs($user)->get(route('terms.terms'));
 
     $response->assertOk();
     $cacheControl = $response->headers->get('Cache-Control');
@@ -37,7 +37,7 @@ test('public routes emit private cache-control headers without s-maxage for auth
 test('public routes emit private cache-control headers without s-maxage for visitors with a cart token cookie', function () {
     $cart = Cart::factory()->create();
 
-    $response = $this->withCookie('cart_token', $cart->cart_token)->get(route('brandbook.index'));
+    $response = $this->withCookie('cart_token', $cart->cart_token)->get(route('terms.terms'));
 
     $response->assertOk();
     $cacheControl = $response->headers->get('Cache-Control');
@@ -52,7 +52,7 @@ test('public routes emit private cache-control headers without s-maxage for visi
 
 test('public routes emit private cache-control headers when session has flash notifications', function () {
     $response = $this->withSession(['success' => 'Form submitted successfully!'])
-        ->get(route('brandbook.index'));
+        ->get(route('terms.terms'));
 
     $response->assertOk();
     $cacheControl = $response->headers->get('Cache-Control');

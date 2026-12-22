@@ -54,7 +54,7 @@ class SticklerWidget extends Widget implements HasSchemas
                             'iconPosition' => IconPosition::After,
                             'label' => __('Brandbook'),
                             'target' => '_blank',
-                        ]),
+                        ])->visible(auth()->user()->can('access brandbook')),
                     View::make('filament.widgets.stickler-link')
                         ->viewData([
                             'color' => 'gray',
