@@ -1,11 +1,32 @@
 <?php
 
+use App\Models\Permission;
+use App\Models\User;
+
 describe('welcome page', function () {
     test('it can view the welcome page', function () {
         $response = $this->get(route('welcome.index'));
 
         $response->assertSuccessful()
-            ->assertViewIs('public.welcome');
+            ->assertViewIs('public.welcome')
+            ->assertDontSee(route('brandbook.index'));
+    });
+
+    test('it shows the brandbook link to users with the required permission', function () {
+        $user = User::factory()->create();
+        $user->givePermissionTo(Permission::create(['name' => 'access brandbook']));
+
+        $response = $this->actingAs($user)->get(route('welcome.index'));
+
+        $response->assertSee(__('Brandbook'))
+            ->assertSee(route('brandbook.index'));
+    });
+
+    test('it hides the brandbook link from authenticated users without the required permission', function () {
+        $response = $this->actingAs(User::factory()->create())->get(route('welcome.index'));
+
+        $response->assertDontSee(__('Brandbook'))
+            ->assertDontSee(route('brandbook.index'));
     });
 
     test('it hides a disabled content feature from public navigation', function (

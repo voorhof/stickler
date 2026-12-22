@@ -113,13 +113,15 @@
                         </a>
                     </div>
 
-                    <div class="card">
-                        <a href="{{ route('brandbook.index') }}" class="card-body text-decoration-none">
-                            <div class="fs-3"><x-icons.palette2 /></div>
-                            <h2 class="card-title fs-4 mb-1">{{ __('Brandbook') }}</h2>
-                            <p class="small text-body-secondary">{{ __('View our style guide') }}</p>
-                        </a>
-                    </div>
+                    @can('access brandbook')
+                        <div class="card">
+                            <a href="{{ route('brandbook.index') }}" class="card-body text-decoration-none">
+                                <div class="fs-3"><x-icons.palette2 /></div>
+                                <h2 class="card-title fs-4 mb-1">{{ __('Brandbook') }}</h2>
+                                <p class="small text-body-secondary">{{ __('View our style guide') }}</p>
+                            </a>
+                        </div>
+                    @endcan
                 </div>
             </div>
         </div>
