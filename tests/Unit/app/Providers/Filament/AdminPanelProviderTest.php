@@ -117,11 +117,22 @@ test('it configures resized column plugin', function () {
 });
 
 test('it configures filament business hours plugin', function () {
+    config()->set('stickler.options.enable_opening_hours', true);
+
     $provider = new AdminPanelProvider(app());
     $panel = $provider->panel(new Panel);
 
     expect($panel->hasPlugin('filament-business-hours'))->toBeTrue()
         ->and($panel->getPlugin('filament-business-hours'))->toBeInstanceOf(BusinessHoursPlugin::class);
+});
+
+test('it does not register the business hours plugin when opening hours are disabled', function () {
+    config()->set('stickler.options.enable_opening_hours', false);
+
+    $provider = new AdminPanelProvider(app());
+    $panel = $provider->panel(new Panel);
+
+    expect($panel->hasPlugin('filament-business-hours'))->toBeFalse();
 });
 
 test('it registers render hooks on boot', function () {

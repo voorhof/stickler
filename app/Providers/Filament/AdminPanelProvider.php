@@ -49,6 +49,7 @@ class AdminPanelProvider extends PanelProvider
         $blogManagementEnabled = config('stickler.options.enable_blog_management');
         $projectManagementEnabled = config('stickler.options.enable_project_management');
         $pageManagementEnabled = config('stickler.options.enable_page_management');
+        $openingHoursEnabled = config('stickler.options.enable_opening_hours');
 
         return $panel
             ->default()
@@ -152,9 +153,12 @@ class AdminPanelProvider extends PanelProvider
             ->plugins([
                 ResizedColumnPlugin::make()
                     ->preserveOnDB(),
-                BusinessHoursPlugin::make()
-                    ->navigationSort(9200)
-                    ->canAccessUsing(fn (): bool => auth()->user()?->can('edit settings') ?? false),
+
+                ...($openingHoursEnabled ? [
+                    BusinessHoursPlugin::make()
+                        ->navigationSort(9200)
+                        ->canAccessUsing(fn (): bool => auth()->user()?->can('edit settings') ?? false),
+                ] : []),
             ]);
     }
 }

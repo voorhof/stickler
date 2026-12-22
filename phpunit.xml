@@ -40,5 +40,6 @@
         <env name="ST_ENABLE_BLOG_MANAGEMENT" value="true"/>
         <env name="ST_ENABLE_PROJECT_MANAGEMENT" value="true"/>
         <env name="ST_ENABLE_PAGE_MANAGEMENT" value="true"/>
+        <env name="ST_ENABLE_OPENING_HOURS" value="true"/>
     </php>
 </phpunit>

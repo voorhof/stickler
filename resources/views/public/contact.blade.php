@@ -186,7 +186,7 @@
                 </div>
             </div>
 
-            @if ($openingHours)
+            @if ($openingHours && config('stickler.options.enable_opening_hours'))
                 <div class="row border-top pt-5">
                     <div class="col-md-auto ps-xl-5 ps-4">
                         <div class="card mb-5">
