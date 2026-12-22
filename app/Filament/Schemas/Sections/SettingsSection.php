@@ -46,8 +46,7 @@ class SettingsSection
                             ArchivedDatePicker::make()
                                 ->hidden((fn ($operation): bool => $operation === Operation::Create->value || ! $hasArchive)),
                         ]),
-                    ])
-                    ->lazyLoaded(),
+                    ]),
             )
             ->key('settings-section');
     }

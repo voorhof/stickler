@@ -165,8 +165,7 @@ class DatabaseInfoSection
                                         ->color('primary'),
                                 ]),
                         ]),
-                    ])
-                    ->lazyLoaded(),
+                    ]),
             )
             ->key('database-info-section');
     }
