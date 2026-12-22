@@ -5,7 +5,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/voorhof/stickler/compare/v1.13.0...HEAD)
+## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.0...HEAD)
+
+## [v1.14.0](https://github.com/voorhof/stickler/compare/v1.13.0...v1.14.0) - 2026-12-22
+
+### What's Changed
+
+* Added optional config settings by @voorhof in https://github.com/voorhof/stickler/pull/57
+
+1. Added optional config settings for Pages, Projects, Posts and E-shop
+2. Added optional config setting for Opening Hours plugin
+3. Fixed ProductResourceTest variant creation
+4. Added optional config setting for contact Message
+5. Added permission for brandbook access
+6. Updated readme documentation
+7. Composer & NPM updates
+8. Added permission check for brandbook link on welcome page
+9. Added PauseHealthCheckAction
+
+**Full Changelog**: https://github.com/voorhof/stickler/compare/v1.13.0...v1.14.0
 
 ## [v1.13.0](https://github.com/voorhof/stickler/compare/v1.12.3...v1.13.0) - 2026-12-21
 
