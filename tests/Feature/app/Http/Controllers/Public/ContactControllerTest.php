@@ -2,6 +2,7 @@
 
 use App\Mail\ContactMessageReceived;
 use App\Models\Message;
+use App\Settings\GeneralSettings;
 use Database\Seeders\BusinessHoursSeeder;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
@@ -20,7 +21,23 @@ test('it can view the contact page without business hours', function () {
     $response->assertSuccessful()
         ->assertViewIs('public.contact')
         ->assertViewHas('openingHours', fn ($value) => $value === null)
-        ->assertViewHas('weekdays', Weekdays::DAYS);
+        ->assertViewHas('weekdays', Weekdays::DAYS)
+        ->assertSee('<form action', false);
+});
+
+test('it hides the contact form when contact messages are disabled and retains contact details', function () {
+    $settings = app(GeneralSettings::class);
+    $settings->contact_name = 'Jane Contact';
+    $settings->contact_email = 'jane@example.com';
+    $settings->save();
+
+    config()->set('stickler.options.enable_contact_messages', false);
+
+    $this->get(route('contact.index'))
+        ->assertSee('Contact details')
+        ->assertSee('Jane Contact')
+        ->assertSee('jane@example.com')
+        ->assertDontSee('<form action', false);
 });
 
 test('it can view the contact page with business hours', function () {

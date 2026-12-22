@@ -6,6 +6,7 @@ use App\Filament\Resources\Messages\MessageResource;
 use App\Models\Message;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\HtmlString;
 
 class UnreadMessagesWidget extends StatsOverviewWidget
@@ -22,6 +23,11 @@ class UnreadMessagesWidget extends StatsOverviewWidget
     protected static bool $isLazy = false;
 
     protected ?string $pollingInterval = null;
+
+    public static function canView(): bool
+    {
+        return Gate::allows('viewAny', Message::class) && config('stickler.options.enable_contact_messages');
+    }
 
     public static function getStatColor(int $count): string
     {

@@ -83,107 +83,111 @@
                     </address>
                 </div>
 
-                <div class="col-md px-xl-5 order-md-first px-4">
-                    @if (session('success'))
-                        <div id="successAlert" class="pt-5">
-                            <div class="alert alert-success fw-medium mt-3 text-center">{{ session('success') }}</div>
-                        </div>
-                    @else
-                        <h2 class="mb-4">Stel je vraag</h2>
-
-                        <form action="{{ route('contact.store') }}" method="POST" class="c-contact-form">
-                            <x-csrf-input />
-                            <x-honeypot />
-
-                            {{-- Name --}}
-                            <div class="form-floating mb-3">
-                                <x-form.input-text
-                                    id="nameInput"
-                                    name="name"
-                                    :value="old('name')"
-                                    placeholder="{{ __('Name') }}"
-                                    required
-                                    maxlength="255"
-                                    autocomplete="name"
-                                    class="{{ $errors->has('name') ? 'is-invalid' : '' }}"
-                                    :describedBy="$errors->has('name') ? 'name_error' : null"
-                                />
-                                <x-form.input-label for="nameInput" :value="__('Name').' *'" />
-                                <x-form.input-error id="name_error" :message="$errors->first('name')" />
+                @if (config('stickler.options.enable_contact_messages'))
+                    <div class="col-md px-xl-5 order-md-first px-4">
+                        @if (session('success'))
+                            <div id="successAlert" class="pt-5">
+                                <div class="alert alert-success fw-medium mt-3 text-center">
+                                    {{ session('success') }}
+                                </div>
                             </div>
+                        @else
+                            <h2 class="mb-4">Stel je vraag</h2>
 
-                            {{-- Email Address --}}
-                            <div class="form-floating mb-3">
-                                <x-form.input-text
-                                    type="email"
-                                    id="emailInput"
-                                    name="email"
-                                    :value="old('email')"
-                                    placeholder="{{ __('Email address') }}"
-                                    required
-                                    maxlength="255"
-                                    autocomplete="email"
-                                    class="{{ $errors->has('email') ? 'is-invalid' : '' }}"
-                                    :describedBy="$errors->has('email') ? 'email_error' : null"
-                                />
-                                <x-form.input-label for="emailInput" :value="__('Email address').' *'" />
-                                <x-form.input-error id="email_error" :message="$errors->first('email')" />
-                            </div>
+                            <form action="{{ route('contact.store') }}" method="POST" class="c-contact-form">
+                                <x-csrf-input />
+                                <x-honeypot />
 
-                            {{-- Phone --}}
-                            <div class="form-floating mb-3">
-                                <x-form.input-text
-                                    id="phoneInput"
-                                    name="phone"
-                                    :value="old('phone')"
-                                    placeholder="{{ __('Phone') }}"
-                                    maxlength="28"
-                                    autocomplete="tel"
-                                    class="{{ $errors->has('phone') ? 'is-invalid' : '' }}"
-                                    :describedBy="$errors->has('phone') ? 'phone_error' : null"
-                                />
-                                <x-form.input-label for="phoneInput" :value="__('Phone')" />
-                                <x-form.input-error id="phone_error" :message="$errors->first('phone')" />
-                            </div>
+                                {{-- Name --}}
+                                <div class="form-floating mb-3">
+                                    <x-form.input-text
+                                        id="nameInput"
+                                        name="name"
+                                        :value="old('name')"
+                                        placeholder="{{ __('Name') }}"
+                                        required
+                                        maxlength="255"
+                                        autocomplete="name"
+                                        class="{{ $errors->has('name') ? 'is-invalid' : '' }}"
+                                        :describedBy="$errors->has('name') ? 'name_error' : null"
+                                    />
+                                    <x-form.input-label for="nameInput" :value="__('Name').' *'" />
+                                    <x-form.input-error id="name_error" :message="$errors->first('name')" />
+                                </div>
 
-                            {{-- Subject --}}
-                            <div class="form-floating mb-3">
-                                <x-form.input-text
-                                    id="subjectInput"
-                                    name="subject"
-                                    :value="old('subject')"
-                                    placeholder="{{ __('Subject') }}"
-                                    required
-                                    maxlength="250"
-                                    autocomplete="tel"
-                                    class="{{ $errors->has('subject') ? 'is-invalid' : '' }}"
-                                    :describedBy="$errors->has('subject') ? 'subject_error' : null"
-                                />
-                                <x-form.input-label for="subjectInput" :value="__('Subject').' *'" />
-                                <x-form.input-error id="subject_error" :message="$errors->first('subject')" />
-                            </div>
+                                {{-- Email Address --}}
+                                <div class="form-floating mb-3">
+                                    <x-form.input-text
+                                        type="email"
+                                        id="emailInput"
+                                        name="email"
+                                        :value="old('email')"
+                                        placeholder="{{ __('Email address') }}"
+                                        required
+                                        maxlength="255"
+                                        autocomplete="email"
+                                        class="{{ $errors->has('email') ? 'is-invalid' : '' }}"
+                                        :describedBy="$errors->has('email') ? 'email_error' : null"
+                                    />
+                                    <x-form.input-label for="emailInput" :value="__('Email address').' *'" />
+                                    <x-form.input-error id="email_error" :message="$errors->first('email')" />
+                                </div>
 
-                            <div class="form-floating mb-3">
-                                <textarea
-                                    @class(['form-control c-contact-form__textarea', 'is-invalid' => $errors->has('message')])
-                                    id="messageInput"
-                                    name="message"
-                                    placeholder="Jouw berichtje"
-                                    required
-                                    maxlength="2500"
-                                >{{ old('message') }}</textarea>
-                                <label for="messageInput">
-                                    @lang('Message')
-                                    <span class="opacity-50">*</span></label>
-                                @error('message')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
-                            </div>
+                                {{-- Phone --}}
+                                <div class="form-floating mb-3">
+                                    <x-form.input-text
+                                        id="phoneInput"
+                                        name="phone"
+                                        :value="old('phone')"
+                                        placeholder="{{ __('Phone') }}"
+                                        maxlength="28"
+                                        autocomplete="tel"
+                                        class="{{ $errors->has('phone') ? 'is-invalid' : '' }}"
+                                        :describedBy="$errors->has('phone') ? 'phone_error' : null"
+                                    />
+                                    <x-form.input-label for="phoneInput" :value="__('Phone')" />
+                                    <x-form.input-error id="phone_error" :message="$errors->first('phone')" />
+                                </div>
 
-                            <button class="btn btn-primary" type="submit">@lang('Submit')</button>
-                        </form>
-                    @endif
-                </div>
+                                {{-- Subject --}}
+                                <div class="form-floating mb-3">
+                                    <x-form.input-text
+                                        id="subjectInput"
+                                        name="subject"
+                                        :value="old('subject')"
+                                        placeholder="{{ __('Subject') }}"
+                                        required
+                                        maxlength="250"
+                                        autocomplete="tel"
+                                        class="{{ $errors->has('subject') ? 'is-invalid' : '' }}"
+                                        :describedBy="$errors->has('subject') ? 'subject_error' : null"
+                                    />
+                                    <x-form.input-label for="subjectInput" :value="__('Subject').' *'" />
+                                    <x-form.input-error id="subject_error" :message="$errors->first('subject')" />
+                                </div>
+
+                                <div class="form-floating mb-3">
+                                    <textarea
+                                        @class(['form-control c-contact-form__textarea', 'is-invalid' => $errors->has('message')])
+                                        id="messageInput"
+                                        name="message"
+                                        placeholder="Jouw berichtje"
+                                        required
+                                        maxlength="2500"
+                                    >{{ old('message') }}</textarea>
+                                    <label for="messageInput">
+                                        @lang('Message')
+                                        <span class="opacity-50">*</span></label>
+                                    @error('message')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <button class="btn btn-primary" type="submit">@lang('Submit')</button>
+                            </form>
+                        @endif
+                    </div>
+                @endif
             </div>
 
             @if ($openingHours && config('stickler.options.enable_opening_hours'))

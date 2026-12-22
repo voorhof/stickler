@@ -89,9 +89,11 @@ Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_reva
 /**
  * ContactController POST route (rate limited to prevent abuse)
  */
-Route::post('/contact', [ContactController::class, 'store'])
-    ->name('contact.store')
-    ->middleware([HttpLogger::class, ProtectAgainstSpam::class, 'throttle:3,1']);
+if (config('stickler.options.enable_contact_messages')) {
+    Route::post('/contact', [ContactController::class, 'store'])
+        ->name('contact.store')
+        ->middleware([HttpLogger::class, ProtectAgainstSpam::class, 'throttle:3,1']);
+}
 
 /**
  * Shopping cart and checkout routes

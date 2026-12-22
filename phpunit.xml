@@ -41,5 +41,6 @@
         <env name="ST_ENABLE_PROJECT_MANAGEMENT" value="true"/>
         <env name="ST_ENABLE_PAGE_MANAGEMENT" value="true"/>
         <env name="ST_ENABLE_OPENING_HOURS" value="true"/>
+        <env name="ST_ENABLE_CONTACT_MESSAGES" value="true"/>
     </php>
 </phpunit>

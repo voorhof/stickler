@@ -6,6 +6,7 @@ use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Plugins\BusinessHoursPlugin;
 use App\Filament\Resources\Carts\CartResource;
 use App\Filament\Resources\Categories\CategoryResource;
+use App\Filament\Resources\Messages\MessageResource;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\Pages\PageResource;
 use App\Filament\Resources\Posts\PostResource;
@@ -145,6 +146,7 @@ test('it registers render hooks on boot', function () {
 
 test('it registers shop resources and discovers pages and widgets', function () {
     config()->set('stickler.options.enable_shop_management', true);
+    config()->set('stickler.options.enable_contact_messages', true);
 
     $provider = new AdminPanelProvider(app());
     $panel = $provider->panel(new Panel);
@@ -155,6 +157,7 @@ test('it registers shop resources and discovers pages and widgets', function () 
         OrderResource::class,
         ProductResource::class,
         ProductVariantOptionTypeResource::class,
+        MessageResource::class,
     )
         ->and($panel->getPageDirectories())->toContain(app_path('Filament/Pages'))
         ->and($panel->getWidgetDirectories())->toContain(app_path('Filament/Widgets'));
@@ -178,6 +181,15 @@ test('it does not register shop resources when shop management is disabled', fun
             PostResource::class,
             ProjectResource::class,
         );
+});
+
+test('it does not register the message resource when contact messages are disabled', function () {
+    config()->set('stickler.options.enable_contact_messages', false);
+
+    $provider = new AdminPanelProvider(app());
+    $panel = $provider->panel(new Panel);
+
+    expect($panel->getResources())->not->toContain(MessageResource::class);
 });
 
 test('it registers content resources when management options are enabled', function () {
