@@ -1,26 +1,24 @@
 <?php
 
-/** @noinspection PhpUnusedAliasInspection */
-
 namespace App\Providers\Spatie;
 
 use Illuminate\Support\ServiceProvider;
 use Spatie\Health\Checks\Checks\BackupsCheck;
 use Spatie\Health\Checks\Checks\CacheCheck;
 use Spatie\Health\Checks\Checks\DatabaseCheck;
-use Spatie\Health\Checks\Checks\DatabaseConnectionCountCheck;
+// use Spatie\Health\Checks\Checks\DatabaseConnectionCountCheck;
 use Spatie\Health\Checks\Checks\DatabaseSizeCheck;
 use Spatie\Health\Checks\Checks\DatabaseTableSizeCheck;
 use Spatie\Health\Checks\Checks\DebugModeCheck;
 use Spatie\Health\Checks\Checks\EnvironmentCheck;
-use Spatie\Health\Checks\Checks\FlareErrorOccurrenceCountCheck;
-use Spatie\Health\Checks\Checks\HorizonCheck;
-use Spatie\Health\Checks\Checks\MeilisearchCheck;
+// use Spatie\Health\Checks\Checks\FlareErrorOccurrenceCountCheck;
+// use Spatie\Health\Checks\Checks\HorizonCheck;
+// use Spatie\Health\Checks\Checks\MeilisearchCheck;
 use Spatie\Health\Checks\Checks\OptimizedAppCheck;
 use Spatie\Health\Checks\Checks\PingCheck;
 use Spatie\Health\Checks\Checks\QueueCheck;
-use Spatie\Health\Checks\Checks\RedisCheck;
-use Spatie\Health\Checks\Checks\RedisMemoryUsageCheck;
+// use Spatie\Health\Checks\Checks\RedisCheck;
+// use Spatie\Health\Checks\Checks\RedisMemoryUsageCheck;
 use Spatie\Health\Checks\Checks\ScheduleCheck;
 use Spatie\Health\Checks\Checks\UsedDiskSpaceCheck;
 use Spatie\Health\Facades\Health;
@@ -67,7 +65,8 @@ class HealthServiceProvider extends ServiceProvider
             ScheduleCheck::new()
                 ->heartbeatMaxAgeInMinutes(61)
                 ->unless(app()->environment('local')),
-            SecurityAdvisoriesCheck::new(),
+            SecurityAdvisoriesCheck::new()
+                ->daily(),
 
             // Todo: CPU Load? (https://spatie.be/docs/laravel-health/v1/available-checks/cpu-load)
         ]);
