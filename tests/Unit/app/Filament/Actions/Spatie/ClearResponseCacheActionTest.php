@@ -3,6 +3,7 @@
 /** @noinspection PhpUnhandledExceptionInspection */
 
 use App\Filament\Actions\Spatie\ClearResponseCacheAction;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -53,7 +54,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('can call the clearResponseCache action', function () {
+    it('can call the clearResponseCache action and logs the activity', function () {
         Artisan::shouldReceive('call')->with('responsecache:clear')->once();
         Artisan::shouldReceive('output')->once()->andReturn('Cache cleared successfully!');
 
@@ -77,5 +78,14 @@ describe('action execution', function () {
         livewire($page::class)
             ->callAction('clearResponseCache')
             ->assertNotified();
+
+        $activity = Activity::query()
+            ->where('description', __('Response cache is cleared!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });

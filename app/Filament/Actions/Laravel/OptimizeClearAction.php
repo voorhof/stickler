@@ -47,6 +47,10 @@ class OptimizeClearAction extends Action
             dispatch(function () use ($user): void {
                 Artisan::call('optimize:clear');
 
+                activity()
+                    ->event('updated')
+                    ->log(__('Cache cleared!'));
+
                 if ($user !== null) {
                     Notification::make()
                         ->title(__('Cache cleared!'))

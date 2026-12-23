@@ -3,6 +3,7 @@
 /** @noinspection PhpUnhandledExceptionInspection */
 
 use App\Filament\Actions\Laravel\OptimizeAction;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -55,7 +56,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('can call the optimize action', function () {
+    it('can call the optimize action and logs the activity', function () {
         Artisan::shouldReceive('call')->with('optimize')->once();
 
         $page = new class extends Page
@@ -78,5 +79,14 @@ describe('action execution', function () {
         livewire($page::class)
             ->callAction('optimize')
             ->assertNotified();
+
+        $activity = Activity::query()
+            ->where('description', __('App optimized!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });

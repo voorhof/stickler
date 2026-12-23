@@ -74,6 +74,10 @@ class ActivityLogCleanupAction extends Action
             // Execute the cleanup
             app(CleanActivityLogAction::class)->execute($maxAgeInDays, $logName);
 
+            activity()
+                ->event('updated')
+                ->log(__('Activity log is cleaned!'));
+
             // Send a custom notification with the output
             Notification::make()
                 ->title(__('Activity log is cleaned!'))

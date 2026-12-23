@@ -4,6 +4,7 @@
 
 use App\Filament\Actions\VerifyEmailAction;
 use App\Filament\Resources\Users\Pages\EditUser;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -59,7 +60,7 @@ describe('visibility', function () {
 });
 
 describe('action execution', function () {
-    it('can verify a user email', function () {
+    it('can verify a user email and logs activity', function () {
         $user = User::factory()->create(['email_verified_at' => null]);
 
         livewire(EditUser::class, ['record' => $user->getRouteKey()])
@@ -68,5 +69,14 @@ describe('action execution', function () {
 
         $user->refresh();
         expect($user->email_verified_at)->not->toBeNull();
+
+        $activity = Activity::query()
+            ->where('description', __('Email verified at'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });

@@ -40,7 +40,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('can execute activity log cleanup action', function () {
+    it('can execute activity log cleanup action and logs the activity', function () {
         Activity::create([
             'log_name' => 'default',
             'description' => 'Old activity',
@@ -63,6 +63,15 @@ describe('action execution', function () {
         // Check that old activity was cleaned up
         expect(Activity::where('description', 'Old activity')->exists())->toBeFalse()
             ->and(Activity::where('description', 'New activity')->exists())->toBeTrue();
+
+        $activity = Activity::query()
+            ->where('description', __('Activity log is cleaned!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });
 

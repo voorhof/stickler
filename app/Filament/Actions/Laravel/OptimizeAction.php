@@ -47,6 +47,10 @@ class OptimizeAction extends Action
             dispatch(function () use ($user): void {
                 Artisan::call('optimize');
 
+                activity()
+                    ->event('updated')
+                    ->log(__('App optimized!'));
+
                 if ($user !== null) {
                     Notification::make()
                         ->title(__('App optimized!'))

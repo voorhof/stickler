@@ -55,6 +55,11 @@ class VerifyEmailAction extends Action
             // Reset the saved data hash so the unsaved changes alert is not triggered
             $livewire->savedDataHash = md5((string) str(json_encode($livewire->data, JSON_UNESCAPED_UNICODE))->replace('\\', ''));
 
+            activity()
+                ->performedOn($record)
+                ->event('updated')
+                ->log(__('Email verified at'));
+
             // Send a custom notification
             Notification::make()
                 ->title(__('Ok! :model :title (ID: :id) has been saved.', ['model' => $this->getTitleCaseModelLabel(), 'title' => $record->title, 'id' => $record->id]))

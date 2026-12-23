@@ -4,6 +4,7 @@
 
 use App\Filament\Actions\PageViewCleanupAction;
 use App\Filament\Resources\PageViews\Pages\ListPageViews;
+use App\Models\Activity;
 use App\Models\PageView;
 use App\Models\Permission;
 use App\Models\Role;
@@ -41,7 +42,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('deletes page views older than the requested days and keeps recent ones', function () {
+    it('deletes page views older than the requested days and keeps recent ones and logs activity', function () {
         PageView::factory()->create(['path' => '/old', 'viewed_on' => now()->subDays(100)->toDateString()]);
         PageView::factory()->create(['path' => '/recent', 'viewed_on' => now()->toDateString()]);
 
@@ -54,6 +55,15 @@ describe('action execution', function () {
 
         expect(PageView::where('path', '/old')->exists())->toBeFalse()
             ->and(PageView::where('path', '/recent')->exists())->toBeTrue();
+
+        $activity = Activity::query()
+            ->where('description', __('Page views are cleaned!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });
 

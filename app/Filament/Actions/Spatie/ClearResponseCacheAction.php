@@ -42,6 +42,10 @@ class ClearResponseCacheAction extends Action
             // Execute the command
             Artisan::call('responsecache:clear');
 
+            activity()
+                ->event('updated')
+                ->log(__('Response cache is cleared!'));
+
             // Capture and clean the full output
             $output = mb_trim(Artisan::output());
 

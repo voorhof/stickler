@@ -4,6 +4,7 @@
 
 use App\Filament\Actions\VerifyEmailBulkAction;
 use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -40,7 +41,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('verifies selected users by setting email_verified_at', function () {
+    it('verifies selected users by setting email_verified_at and logs the activity', function () {
         $users = User::factory()->count(2)->create(['email_verified_at' => null]);
 
         livewire(ListUsers::class)
@@ -51,6 +52,17 @@ describe('action execution', function () {
             $user->refresh();
 
             expect($user->email_verified_at)->not->toBeNull();
+
+            $activity = Activity::query()
+                ->where('description', __('Email verified at'))
+                ->where('subject_id', $user->id)
+                ->latest('id')
+                ->first();
+
+            expect($activity)->not->toBeNull()
+                ->and($activity->event)->toBe('updated')
+                ->and($activity->causer->is($this->adminUser))->toBeTrue()
+                ->and($activity->subject->is($user))->toBeTrue();
         }
     });
 });

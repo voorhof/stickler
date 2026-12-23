@@ -42,6 +42,10 @@ class PauseHealthCheckAction extends Action
             // Execute the commands
             Artisan::call('health:pause 86400');
 
+            activity()
+                ->event('updated')
+                ->log(__('Health checks paused for 1 day.'));
+
             // Capture and clean the full output
             $output = mb_trim(Artisan::output());
 

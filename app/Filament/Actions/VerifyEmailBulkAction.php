@@ -103,6 +103,12 @@ class VerifyEmailBulkAction extends BulkAction
                         // Update the record
                         $record->email_verified_at = now();
                         $record->save() || $action->reportBulkProcessingFailure();
+
+                        activity()
+                            ->performedOn($record)
+                            ->event('updated')
+                            ->log(__('Email verified at'));
+
                     } catch (Throwable $exception) {
                         $action->reportBulkProcessingFailure();
 

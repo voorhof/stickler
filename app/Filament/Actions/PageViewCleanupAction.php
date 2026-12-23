@@ -64,6 +64,10 @@ class PageViewCleanupAction extends Action
 
             $deletedCount = PageView::where('viewed_on', '<', Carbon::today()->subDays($maxAgeInDays)->toDateString())->delete();
 
+            activity()
+                ->event('updated')
+                ->log(__('Page views are cleaned!'));
+
             Notification::make()
                 ->title(__('Page views are cleaned!'))
                 ->body(__(':count page views deleted.', ['count' => $deletedCount]))

@@ -3,6 +3,7 @@
 /** @noinspection PhpUnhandledExceptionInspection */
 
 use App\Filament\Actions\Laravel\OptimizeClearAction;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -55,7 +56,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('can call the optimizeClear action', function () {
+    it('can call the optimizeClear action and logs the activity', function () {
         Artisan::shouldReceive('call')->with('optimize:clear')->once();
 
         $page = new class extends Page
@@ -78,5 +79,14 @@ describe('action execution', function () {
         livewire($page::class)
             ->callAction('optimizeClear')
             ->assertNotified();
+
+        $activity = Activity::query()
+            ->where('description', __('Cache cleared!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });
