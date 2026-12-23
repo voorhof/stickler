@@ -1,5 +1,7 @@
 <?php
 
+/** @noinspection DuplicatedCode */
+
 namespace App\Filament\Actions;
 
 use App\Models\User;
