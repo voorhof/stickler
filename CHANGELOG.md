@@ -5,7 +5,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.0...HEAD)
+## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.1...HEAD)
+
+## [v1.14.1](https://github.com/voorhof/stickler/compare/v1.14.0...v1.14.1) - 2026-12-23
+
+### What's Changed
+
+* By @voorhof in https://github.com/voorhof/stickler/pull/58
+
+1. Bump tests workflow shivammathur/setup-php from 2.37.2 to 2.41.0
+2. Removed lazyLoaded from Settings and DatabaseInfo Sections
+3. Added conditional config checks to DatabaseSeeder
+4. Added activity logging to Filament actions
+5. Added single and bulk email-unverify actions
+6. Centralized authentication activity logging on Laravel login/logout events
+
+**Full Changelog**: https://github.com/voorhof/stickler/compare/v1.14.0...v1.14.1
 
 ## [v1.14.0](https://github.com/voorhof/stickler/compare/v1.13.0...v1.14.0) - 2026-12-22
 
