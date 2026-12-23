@@ -3,6 +3,7 @@
 /** @noinspection PhpUnhandledExceptionInspection */
 
 use App\Filament\Actions\Spatie\MediaLibraryRegenerateAction;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -37,7 +38,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('can call the mediaGenerate action', function () {
+    it('can call the mediaGenerate action and logs the activity', function () {
         Artisan::shouldReceive('call')->with('media-library:regenerate --with-responsive-images --force --queue-all')->once();
         Artisan::shouldReceive('output')->once()->andReturn('Result: Success');
 
@@ -55,5 +56,14 @@ describe('action execution', function () {
 
         expect($data['title'])->toBe(__('Regenerating media queued'))
             ->and($data['body'])->toBe(__('Result: Success'));
+
+        $activity = Activity::query()
+            ->where('description', __('Regenerating media queued'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });

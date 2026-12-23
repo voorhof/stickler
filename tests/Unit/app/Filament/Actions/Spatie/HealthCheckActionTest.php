@@ -3,6 +3,7 @@
 /** @noinspection PhpUnhandledExceptionInspection */
 
 use App\Filament\Actions\Spatie\HealthCheckAction;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -54,7 +55,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('can call the healthCheck action', function () {
+    it('can call the healthCheck action and logs the activity', function () {
         Artisan::shouldReceive('call')->with('health:queue-check-heartbeat')->once();
         Artisan::shouldReceive('call')->with('health:check')->once();
         Artisan::shouldReceive('output')->once()->andReturn("Line 1\nResult: Success");
@@ -79,5 +80,14 @@ describe('action execution', function () {
         livewire($page::class)
             ->callAction('healthCheck')
             ->assertNotified();
+
+        $activity = Activity::query()
+            ->where('description', __('Website health checked!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });

@@ -61,6 +61,10 @@ class CartCleanupAction extends Action
 
             $deletedCount = app(CartService::class)->cleanupOlderThan($maxAgeInDays);
 
+            activity()
+                ->event('updated')
+                ->log(__('Carts are cleaned!'));
+
             Notification::make()
                 ->title(__('Carts are cleaned!'))
                 ->body(__(':count carts deleted.', ['count' => $deletedCount]))

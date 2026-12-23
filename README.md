@@ -35,7 +35,7 @@ Optional features—including shop management, public customer accounts and shop
 ## Quick Install
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.14.0 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler:v1.14.1 --phpunit --no-boost
 ```
 
 Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).

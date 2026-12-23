@@ -427,7 +427,7 @@ describe('profile deletion', function () {
 
         $activity = Activity::where('log_name', 'authentication')
             ->where('causer_id', $user->id)
-            ->latest('id')
+            ->where('event', 'delete')
             ->first();
 
         expect($activity)->not->toBeNull()

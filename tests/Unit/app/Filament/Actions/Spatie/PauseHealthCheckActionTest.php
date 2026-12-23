@@ -2,6 +2,7 @@
 
 use App\Filament\Actions\Spatie\PauseHealthCheckAction;
 use App\Filament\Pages\Spatie\Health;
+use App\Models\Activity;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
@@ -35,7 +36,7 @@ it('has a unique action name', function () {
     expect(PauseHealthCheckAction::make()->getName())->toBe('pauseHealthCheck');
 });
 
-it('pauses checks and notifies the user with the final command output line', function () {
+it('pauses checks, logs the activity, and notifies the user with the final command output', function () {
     Artisan::shouldReceive('call')
         ->with('health:pause 86400')
         ->once();
@@ -55,6 +56,15 @@ it('pauses checks and notifies the user with the final command output line', fun
             'body' => 'Health checks paused',
             'status' => 'danger',
         ]);
+
+    $activity = Activity::query()
+        ->where('description', __('Health checks paused for 1 day.'))
+        ->latest('id')
+        ->first();
+
+    expect($activity)->not->toBeNull()
+        ->and($activity->event)->toBe('updated')
+        ->and($activity->causer->is($this->healthAdmin))->toBeTrue();
 });
 
 it('uses a default notification message when the command output is empty', function () {

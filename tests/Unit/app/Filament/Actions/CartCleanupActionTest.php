@@ -4,6 +4,7 @@
 
 use App\Filament\Actions\CartCleanupAction;
 use App\Filament\Resources\Carts\Pages\ListCarts;
+use App\Models\Activity;
 use App\Models\Cart;
 use App\Models\Permission;
 use App\Models\Role;
@@ -41,7 +42,7 @@ describe('action configuration', function () {
 });
 
 describe('action execution', function () {
-    it('deletes carts not updated within the requested days and keeps recent ones', function () {
+    it('deletes carts not updated within the requested days and keeps recent ones and logs activity', function () {
         $oldCart = Cart::factory()->create();
         $oldCart->forceFill(['updated_at' => now()->subDays(100)])->saveQuietly();
 
@@ -56,6 +57,15 @@ describe('action execution', function () {
 
         expect(Cart::find($oldCart->id))->toBeNull()
             ->and(Cart::find($recentCart->id))->not->toBeNull();
+
+        $activity = Activity::query()
+            ->where('description', __('Carts are cleaned!'))
+            ->latest('id')
+            ->first();
+
+        expect($activity)->not->toBeNull()
+            ->and($activity->event)->toBe('updated')
+            ->and($activity->causer->is($this->adminUser))->toBeTrue();
     });
 });
 

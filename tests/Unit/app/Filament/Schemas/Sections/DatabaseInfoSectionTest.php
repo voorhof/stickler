@@ -18,6 +18,13 @@ describe('section creation', function () {
     });
 });
 
+it('does not lazy load the database info schema', function () {
+    $section = DatabaseInfoSection::make();
+    $schema = $section->getDefaultChildComponents();
+
+    expect($schema->isLazyLoaded())->toBeFalse();
+});
+
 it('renders on models that do not have every optional database attribute', function () {
     Filament::setCurrentPanel(Filament::getPanel('admin'));
     Filament::bootCurrentPanel();

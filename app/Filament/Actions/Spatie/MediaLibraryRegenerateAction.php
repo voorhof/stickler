@@ -40,6 +40,10 @@ class MediaLibraryRegenerateAction extends Action
             // Execute the command
             Artisan::call('media-library:regenerate --with-responsive-images --force --queue-all');
 
+            activity()
+                ->event('updated')
+                ->log(__('Regenerating media queued'));
+
             // Capture and clean the full output
             $output = mb_trim(Artisan::output());
 

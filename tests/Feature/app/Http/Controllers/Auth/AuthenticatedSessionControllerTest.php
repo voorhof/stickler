@@ -3,6 +3,8 @@
 /** @noinspection PhpUnusedLocalVariableInspection */
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Spatie\Activitylog\Models\Activity;
 
 test('login screen can be rendered', function () {
     $response = $this->get(route('login'));
@@ -43,9 +45,21 @@ test('login logs activity', function () {
     ]);
 
     $this->assertDatabaseHas('activity_log', [
+        'log_name' => 'authentication',
+        'description' => __('User account logged in.'),
+        'causer_type' => User::class,
+        'causer_id' => $user->id,
         'subject_type' => User::class,
+        'subject_id' => $user->id,
         'event' => 'login',
     ]);
+
+    expect(Activity::query()
+        ->where('log_name', 'authentication')
+        ->where('subject_type', User::class)
+        ->where('subject_id', $user->id)
+        ->where('event', 'login')
+        ->count())->toBe(1);
 });
 
 test('logout logs activity', function () {
@@ -54,7 +68,52 @@ test('logout logs activity', function () {
     $this->actingAs($user)->post(route('logout'));
 
     $this->assertDatabaseHas('activity_log', [
+        'log_name' => 'authentication',
+        'description' => __('User account logged out.'),
+        'causer_type' => User::class,
+        'causer_id' => $user->id,
         'subject_type' => User::class,
+        'subject_id' => $user->id,
+        'event' => 'logout',
+    ]);
+
+    expect(Activity::query()
+        ->where('log_name', 'authentication')
+        ->where('subject_type', User::class)
+        ->where('subject_id', $user->id)
+        ->where('event', 'logout')
+        ->count())->toBe(1);
+});
+
+test('login events are logged when authentication bypasses the public login controller', function () {
+    $user = User::factory()->create();
+
+    Auth::login($user);
+
+    $this->assertDatabaseHas('activity_log', [
+        'log_name' => 'authentication',
+        'description' => __('User account logged in.'),
+        'causer_type' => User::class,
+        'causer_id' => $user->id,
+        'subject_type' => User::class,
+        'subject_id' => $user->id,
+        'event' => 'login',
+    ]);
+});
+
+test('logout events are logged when authentication bypasses the public logout controller', function () {
+    $user = User::factory()->create();
+    Auth::login($user);
+
+    Auth::logout();
+
+    $this->assertDatabaseHas('activity_log', [
+        'log_name' => 'authentication',
+        'description' => __('User account logged out.'),
+        'causer_type' => User::class,
+        'causer_id' => $user->id,
+        'subject_type' => User::class,
+        'subject_id' => $user->id,
         'event' => 'logout',
     ]);
 });

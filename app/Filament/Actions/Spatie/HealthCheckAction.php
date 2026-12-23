@@ -44,6 +44,10 @@ class HealthCheckAction extends Action
 
             Artisan::call('health:check');
 
+            activity()
+                ->event('updated')
+                ->log(__('Website health checked!'));
+
             // Capture and clean the full output
             $output = mb_trim(Artisan::output());
 
