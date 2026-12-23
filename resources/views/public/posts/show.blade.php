@@ -1,3 +1,5 @@
+@php use App\Filament\Resources\Posts\PostResource; @endphp
+<!--suppress CssUnresolvedCustomProperty -->
 <x-layouts.app>
     @push('scripts-head-bottom')
         <style>
@@ -39,13 +41,6 @@
                 gap: 0.75rem;
                 font-size: 0.85rem;
                 color: var(--st-post-show-meta-color);
-            }
-
-            .c-post-show-meta-dot {
-                width: 4px;
-                height: 4px;
-                border-radius: 50%;
-                background-color: var(--st-post-show-meta-color);
             }
 
             .c-post-show-cover {
@@ -117,10 +112,7 @@
                     <h1 class="c-post-show-title">{{ $post->title }}</h1>
 
                     @can('update projects')
-                        <a
-                            href="{{ route('filament.admin.resources.posts.edit', $post) }}"
-                            class="c-post-show-edit-link"
-                        >
+                        <a href="{{ PostResource::getUrl('edit', ['record' => $post]) }}" class="c-post-show-edit-link">
                             {{ __('Edit :model', ['model' => __('Blogpost')]) }}
                         </a>
                     @endcan

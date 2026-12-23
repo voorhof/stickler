@@ -1,3 +1,5 @@
+@php use App\Filament\Resources\Pages\PageResource; @endphp
+<!--suppress CssUnresolvedCustomProperty -->
 <x-layouts.app>
     @push('scripts-head-bottom')
         <style>
@@ -129,10 +131,7 @@
                     <h1 class="c-page-show-title">{{ $page->title }}</h1>
 
                     @can('update projects')
-                        <a
-                            href="{{ route('filament.admin.resources.pages.edit', $page) }}"
-                            class="c-page-show-edit-link"
-                        >
+                        <a href="{{ PageResource::getUrl('edit', ['record' => $page]) }}" class="c-page-show-edit-link">
                             {{ __('Edit :model', ['model' => __('Page')]) }}
                         </a>
                     @endcan

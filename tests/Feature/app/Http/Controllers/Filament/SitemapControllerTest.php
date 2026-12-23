@@ -2,6 +2,7 @@
 
 /** @noinspection PhpUndefinedMethodInspection, PhpUnhandledExceptionInspection */
 
+use App\Filament\Pages\Dashboard;
 use App\Jobs\GenerateSitemapJob;
 use App\Models\Activity;
 use App\Models\Permission;
@@ -71,10 +72,10 @@ describe('sitemap generation', function () {
 
         $this->actingAs($adminUser);
 
-        $response = $this->from(route('filament.admin.pages.dashboard'))
+        $response = $this->from(Dashboard::getUrl(panel: 'admin'))
             ->post(route('filament.admin.sitemap.generate'));
 
-        $response->assertRedirect(route('filament.admin.pages.dashboard'));
+        $response->assertRedirect(Dashboard::getUrl(panel: 'admin'));
         Queue::assertPushed(GenerateSitemapJob::class);
 
         $notification = $adminUser->notifications()->first();
