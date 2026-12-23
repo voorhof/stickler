@@ -31,12 +31,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        activity('authentication')
-            ->by(Auth::user())
-            ->on(Auth::user())
-            ->event('login')
-            ->log(__('User account logged in.'));
-
         // Redirect to user dashboard
         return redirect()->intended(route('account.dashboard'));
     }
@@ -46,12 +40,6 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
-        activity('authentication')
-            ->by(Auth::user())
-            ->on(Auth::user())
-            ->event('logout')
-            ->log(__('User account logged out.'));
-
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

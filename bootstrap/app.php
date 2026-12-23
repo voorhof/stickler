@@ -11,6 +11,7 @@ use Spatie\ResponseCache\Middlewares\CacheResponse;
 use Spatie\ResponseCache\Middlewares\DoNotCacheResponse;
 
 return Application::configure(basePath: dirname(__DIR__))
+    ->withEvents()
     ->withRouting(
         web: [
             __DIR__.'/../routes/redirect.php', // Before web.php, so the /{page} catch-all does not swallow the redirects
