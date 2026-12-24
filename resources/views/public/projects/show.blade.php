@@ -1,3 +1,5 @@
+@php use App\Filament\Resources\Projects\ProjectResource; @endphp
+<!--suppress CssUnresolvedCustomProperty -->
 <x-layouts.app>
     @push('scripts-head-bottom')
         <style>
@@ -134,7 +136,7 @@
                 outline-offset: 2px;
             }
 
-            @media (max-width: 767.98px) {
+            @media (max-width: 767px) {
                 :root {
                     --st-project-show-banner-height: 220px;
                 }
@@ -151,7 +153,7 @@
             <div class="c-project-show-header">
                 @can('update projects')
                     <a
-                        href="{{ route('filament.admin.resources.projects.edit', $project) }}"
+                        href="{{ ProjectResource::getUrl('edit', ['record' => $project]) }}"
                         class="c-project-show-edit-link"
                     >
                         {{ __('Edit :model', ['model' => __('Project')]) }}

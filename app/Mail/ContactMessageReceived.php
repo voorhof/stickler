@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Filament\Resources\Messages\MessageResource;
 use App\Models\Message;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -43,7 +44,7 @@ class ContactMessageReceived extends Mailable
      */
     public function content(): Content
     {
-        $url = route('filament.admin.resources.messages.edit', $this->message);
+        $url = MessageResource::getUrl('edit', ['record' => $this->message]);
 
         return new Content(
             text: 'mail.contact-message-received-text',

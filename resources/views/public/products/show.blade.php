@@ -1,3 +1,4 @@
+@php use App\Filament\Resources\Products\ProductResource; @endphp
 <x-layouts.app>
     @push('scripts-head-bottom')
         <style>
@@ -177,9 +178,8 @@
                 background-color: var(--st-body-color);
                 color: var(--st-body-bg);
                 text-decoration: none;
-                transition:
-                    background-color 0.2s ease,
-                    color 0.2s ease;
+                transition: background-color 0.2s ease,
+                color 0.2s ease;
                 margin-top: 2.5rem;
             }
 
@@ -322,7 +322,7 @@
             <div class="c-product-show-header">
                 @can('update products')
                     <a
-                        href="{{ route('filament.admin.resources.products.edit', $product) }}"
+                        href="{{ ProductResource::getUrl('edit', ['record' => $product]) }}"
                         class="c-product-show-edit-link"
                     >
                         {{ __('Edit :model', ['model' => __('Product')]) }}
