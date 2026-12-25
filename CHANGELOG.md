@@ -5,7 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.3...HEAD)
+## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.4...HEAD)
+
+## [v1.14.4](https://github.com/voorhof/stickler/compare/v1.14.3...v1.14.4) - 2026-12-25
+
+### What's Changed
+
+* Bumped Laravel Head to v0.4 by @voorhof in https://github.com/voorhof/stickler/pull/63
+
+**Full Changelog**: https://github.com/voorhof/stickler/compare/v1.14.3...v1.14.4
 
 ## [v1.14.3](https://github.com/voorhof/stickler/compare/v1.14.2...v1.14.3) - 2026-12-25
 
