@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6966e4a2b4e36165b9538dc4fb31d616",
+    "content-hash": "f84e2a675fde9fc599b0af15a5ecba6f",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -3220,16 +3220,16 @@
         },
         {
             "name": "laravel/head",
-            "version": "v0.3.0",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/head.git",
-                "reference": "67efe95ff1691a44036df03e55637e79da97b719"
+                "reference": "3f0bcdc03ffcdfa4c7210718ac55b43e26485f2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/head/zipball/67efe95ff1691a44036df03e55637e79da97b719",
-                "reference": "67efe95ff1691a44036df03e55637e79da97b719",
+                "url": "https://api.github.com/repos/laravel/head/zipball/3f0bcdc03ffcdfa4c7210718ac55b43e26485f2b",
+                "reference": "3f0bcdc03ffcdfa4c7210718ac55b43e26485f2b",
                 "shasum": ""
             },
             "require": {
@@ -3287,8 +3287,8 @@
                 "issues": "https://github.com/laravel/head/issues",
                 "source": "https://github.com/laravel/head"
             },
-            "time": "2026-11-10T20:00:34+00:00",
-            "published-time": "2026-11-10T20:50:15+00:00"
+            "time": "2026-12-21T21:02:11+00:00",
+            "published-time": "2026-12-21T21:02:33+00:00"
         },
         {
             "name": "laravel/prompts",
@@ -3608,16 +3608,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.4",
+            "version": "2.11.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961"
+                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/40183ae4b7f5c89f504adce530d2f3925faff961",
-                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/e2a3df68b1ab87afda1929016432f63f9c429809",
+                "reference": "e2a3df68b1ab87afda1929016432f63f9c429809",
                 "shasum": ""
             },
             "require": {
@@ -3707,8 +3707,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-24T17:52:04+00:00",
-            "published-time": "2026-12-24T17:59:10+00:00"
+            "time": "2026-12-25T14:33:09+00:00",
+            "published-time": "2026-12-25T14:39:09+00:00"
         },
         {
             "name": "league/config",
@@ -15046,16 +15046,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "14.7.1",
+            "version": "14.7.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "943c0bb7ac62111ebbe92c63c86c36d00dc12527"
+                "reference": "022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/943c0bb7ac62111ebbe92c63c86c36d00dc12527",
-                "reference": "943c0bb7ac62111ebbe92c63c86c36d00dc12527",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1",
+                "reference": "022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1",
                 "shasum": ""
             },
             "require": {
@@ -15111,7 +15111,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.7.1"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.7.2"
             },
             "funding": [
                 {
@@ -15127,8 +15127,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-25T08:19:20+00:00",
-            "published-time": "2026-12-25T08:20:26+00:00"
+            "time": "2026-12-25T11:13:58+00:00",
+            "published-time": "2026-12-25T11:15:41+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -16132,16 +16132,16 @@
         },
         {
             "name": "sebastian/global-state",
-            "version": "9.0.2",
+            "version": "9.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/global-state.git",
-                "reference": "6026c8b884623edb576036349532a674fc8b78c8"
+                "reference": "4ea9e9a1af3cdab9ed0129c6e96fe10af5e0a946"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/6026c8b884623edb576036349532a674fc8b78c8",
-                "reference": "6026c8b884623edb576036349532a674fc8b78c8",
+                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/4ea9e9a1af3cdab9ed0129c6e96fe10af5e0a946",
+                "reference": "4ea9e9a1af3cdab9ed0129c6e96fe10af5e0a946",
                 "shasum": ""
             },
             "require": {
@@ -16182,7 +16182,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/global-state/issues",
                 "security": "https://github.com/sebastianbergmann/global-state/security/policy",
-                "source": "https://github.com/sebastianbergmann/global-state/tree/9.0.2"
+                "source": "https://github.com/sebastianbergmann/global-state/tree/9.0.3"
             },
             "funding": [
                 {
@@ -16198,8 +16198,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-25T08:17:15+00:00",
-            "published-time": "2026-12-25T08:18:23+00:00"
+            "time": "2026-12-25T11:13:07+00:00",
+            "published-time": "2026-12-25T11:15:26+00:00"
         },
         {
             "name": "sebastian/lines-of-code",
