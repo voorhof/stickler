@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fcb14604b89ee752c05afb908be8a296",
+    "content-hash": "6966e4a2b4e36165b9538dc4fb31d616",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -189,16 +189,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.415.4",
+            "version": "3.415.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "88f52608a490c28850bdc264bf60019ad925308a"
+                "reference": "ab74d191e79ed3cd940025e3d79f16786dfd03be"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/88f52608a490c28850bdc264bf60019ad925308a",
-                "reference": "88f52608a490c28850bdc264bf60019ad925308a",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/ab74d191e79ed3cd940025e3d79f16786dfd03be",
+                "reference": "ab74d191e79ed3cd940025e3d79f16786dfd03be",
                 "shasum": ""
             },
             "require": {
@@ -280,10 +280,10 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.415.4"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.415.6"
             },
-            "time": "2026-12-21T19:04:10+00:00",
-            "published-time": "2026-12-21T19:11:45+00:00"
+            "time": "2026-12-23T19:03:15+00:00",
+            "published-time": "2026-12-23T19:10:53+00:00"
         },
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -2852,16 +2852,16 @@
         },
         {
             "name": "kirschbaum-development/eloquent-power-joins",
-            "version": "4.3.7",
+            "version": "4.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kirschbaum-development/eloquent-power-joins.git",
-                "reference": "301e36dda863d8e5a0959fa112edc4cc6a327b96"
+                "reference": "97a26f306ada019b1f41d89ede48337318e0de7f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kirschbaum-development/eloquent-power-joins/zipball/301e36dda863d8e5a0959fa112edc4cc6a327b96",
-                "reference": "301e36dda863d8e5a0959fa112edc4cc6a327b96",
+                "url": "https://api.github.com/repos/kirschbaum-development/eloquent-power-joins/zipball/97a26f306ada019b1f41d89ede48337318e0de7f",
+                "reference": "97a26f306ada019b1f41d89ede48337318e0de7f",
                 "shasum": ""
             },
             "require": {
@@ -2909,10 +2909,10 @@
             ],
             "support": {
                 "issues": "https://github.com/kirschbaum-development/eloquent-power-joins/issues",
-                "source": "https://github.com/kirschbaum-development/eloquent-power-joins/tree/4.3.7"
+                "source": "https://github.com/kirschbaum-development/eloquent-power-joins/tree/4.4.1"
             },
-            "time": "2026-12-17T19:44:18+00:00",
-            "published-time": "2026-12-18T11:17:47+00:00"
+            "time": "2026-12-24T11:40:18+00:00",
+            "published-time": "2026-12-24T11:44:02+00:00"
         },
         {
             "name": "laboiteacode/filament-business-hours",
@@ -2986,16 +2986,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v13.48.0",
+            "version": "v13.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f"
+                "reference": "c784622ee7ca60c909fe97bd02acbd26bc1df6ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f",
-                "reference": "f0d2a18ff7f856fc4b7a3a902af1829aa1b5c29f",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/c784622ee7ca60c909fe97bd02acbd26bc1df6ac",
+                "reference": "c784622ee7ca60c909fe97bd02acbd26bc1df6ac",
                 "shasum": ""
             },
             "require": {
@@ -3215,8 +3215,8 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2026-12-16T15:02:24+00:00",
-            "published-time": "2026-12-16T15:02:34+00:00"
+            "time": "2026-12-22T15:23:42+00:00",
+            "published-time": "2026-12-22T15:23:52+00:00"
         },
         {
             "name": "laravel/head",
@@ -3608,16 +3608,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.1",
+            "version": "2.11.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
+                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/40183ae4b7f5c89f504adce530d2f3925faff961",
+                "reference": "40183ae4b7f5c89f504adce530d2f3925faff961",
                 "shasum": ""
             },
             "require": {
@@ -3707,8 +3707,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-22T01:44:06+00:00",
-            "published-time": "2026-12-22T01:50:10+00:00"
+            "time": "2026-12-24T17:52:04+00:00",
+            "published-time": "2026-12-24T17:59:10+00:00"
         },
         {
             "name": "league/config",
@@ -5635,16 +5635,16 @@
         },
         {
             "name": "openspout/openspout",
-            "version": "v4.33.0",
+            "version": "v4.33.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/openspout/openspout.git",
-                "reference": "8ddddbb3ece300a84bb13205e40686b78c39fde7"
+                "reference": "82f741346e740301c5fcacb330ca5b8bb70e6243"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/openspout/openspout/zipball/8ddddbb3ece300a84bb13205e40686b78c39fde7",
-                "reference": "8ddddbb3ece300a84bb13205e40686b78c39fde7",
+                "url": "https://api.github.com/repos/openspout/openspout/zipball/82f741346e740301c5fcacb330ca5b8bb70e6243",
+                "reference": "82f741346e740301c5fcacb330ca5b8bb70e6243",
                 "shasum": ""
             },
             "require": {
@@ -5712,7 +5712,7 @@
             ],
             "support": {
                 "issues": "https://github.com/openspout/openspout/issues",
-                "source": "https://github.com/openspout/openspout/tree/v4.33.0"
+                "source": "https://github.com/openspout/openspout/tree/v4.33.1"
             },
             "funding": [
                 {
@@ -5724,8 +5724,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T13:20:45+00:00",
-            "published-time": "2026-11-19T13:21:34+00:00"
+            "time": "2026-12-24T14:04:42+00:00",
+            "published-time": "2026-12-24T14:40:19+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -7627,16 +7627,16 @@
         },
         {
             "name": "spatie/laravel-activitylog",
-            "version": "5.1.8",
+            "version": "5.1.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-activitylog.git",
-                "reference": "03e6168036b4c39f501a3e26b94f94438f9087fc"
+                "reference": "aaf36af97dfc804a0c9f4a85969cee96faf28010"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-activitylog/zipball/03e6168036b4c39f501a3e26b94f94438f9087fc",
-                "reference": "03e6168036b4c39f501a3e26b94f94438f9087fc",
+                "url": "https://api.github.com/repos/spatie/laravel-activitylog/zipball/aaf36af97dfc804a0c9f4a85969cee96faf28010",
+                "reference": "aaf36af97dfc804a0c9f4a85969cee96faf28010",
                 "shasum": ""
             },
             "require": {
@@ -7704,7 +7704,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-activitylog/issues",
-                "source": "https://github.com/spatie/laravel-activitylog/tree/5.1.8"
+                "source": "https://github.com/spatie/laravel-activitylog/tree/5.1.9"
             },
             "funding": [
                 {
@@ -7716,21 +7716,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T11:04:33+00:00",
-            "published-time": "2026-12-16T11:07:04+00:00"
+            "time": "2026-12-24T12:35:49+00:00",
+            "published-time": "2026-12-24T12:42:48+00:00"
         },
         {
             "name": "spatie/laravel-backup",
-            "version": "10.5.7",
+            "version": "10.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-backup.git",
-                "reference": "95fde79541eaebfcc3f40fd60f72b965c92134f3"
+                "reference": "aab20227d26413e5e832ba5af2ec6cfe6842b35e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-backup/zipball/95fde79541eaebfcc3f40fd60f72b965c92134f3",
-                "reference": "95fde79541eaebfcc3f40fd60f72b965c92134f3",
+                "url": "https://api.github.com/repos/spatie/laravel-backup/zipball/aab20227d26413e5e832ba5af2ec6cfe6842b35e",
+                "reference": "aab20227d26413e5e832ba5af2ec6cfe6842b35e",
                 "shasum": ""
             },
             "require": {
@@ -7805,7 +7805,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-backup/issues",
-                "source": "https://github.com/spatie/laravel-backup/tree/10.5.7"
+                "source": "https://github.com/spatie/laravel-backup/tree/10.6.0"
             },
             "funding": [
                 {
@@ -7817,8 +7817,8 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-21T10:30:46+00:00",
-            "published-time": "2026-12-21T10:40:17+00:00"
+            "time": "2026-12-23T15:15:59+00:00",
+            "published-time": "2026-12-23T15:17:44+00:00"
         },
         {
             "name": "spatie/laravel-cookie-consent",
@@ -7901,16 +7901,16 @@
         },
         {
             "name": "spatie/laravel-health",
-            "version": "1.43.0",
+            "version": "1.44.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-health.git",
-                "reference": "0cb34a6c0b77087c54285203a6a799cba8703c41"
+                "reference": "dcab1fc4066b9e62533d788bc39e59ab34bbb81b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-health/zipball/0cb34a6c0b77087c54285203a6a799cba8703c41",
-                "reference": "0cb34a6c0b77087c54285203a6a799cba8703c41",
+                "url": "https://api.github.com/repos/spatie/laravel-health/zipball/dcab1fc4066b9e62533d788bc39e59ab34bbb81b",
+                "reference": "dcab1fc4066b9e62533d788bc39e59ab34bbb81b",
                 "shasum": ""
             },
             "require": {
@@ -7984,7 +7984,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-health/issues",
-                "source": "https://github.com/spatie/laravel-health/tree/1.43.0"
+                "source": "https://github.com/spatie/laravel-health/tree/1.44.0"
             },
             "funding": [
                 {
@@ -7992,8 +7992,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-21T17:49:32+00:00",
-            "published-time": "2026-12-21T17:54:39+00:00"
+            "time": "2026-12-24T12:37:16+00:00",
+            "published-time": "2026-12-24T12:51:34+00:00"
         },
         {
             "name": "spatie/laravel-honeypot",
@@ -8141,16 +8141,16 @@
         },
         {
             "name": "spatie/laravel-medialibrary",
-            "version": "11.25.1",
+            "version": "11.25.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-medialibrary.git",
-                "reference": "a2c7f4baabad2dc99e9e9d219aa5bf6e959cd5c8"
+                "reference": "f4b7a52aafd1e45dd00430d0a87a7bba0b51ae8a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-medialibrary/zipball/a2c7f4baabad2dc99e9e9d219aa5bf6e959cd5c8",
-                "reference": "a2c7f4baabad2dc99e9e9d219aa5bf6e959cd5c8",
+                "url": "https://api.github.com/repos/spatie/laravel-medialibrary/zipball/f4b7a52aafd1e45dd00430d0a87a7bba0b51ae8a",
+                "reference": "f4b7a52aafd1e45dd00430d0a87a7bba0b51ae8a",
                 "shasum": ""
             },
             "require": {
@@ -8235,7 +8235,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-medialibrary/issues",
-                "source": "https://github.com/spatie/laravel-medialibrary/tree/11.25.1"
+                "source": "https://github.com/spatie/laravel-medialibrary/tree/11.25.3"
             },
             "funding": [
                 {
@@ -8247,8 +8247,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T09:55:15+00:00",
-            "published-time": "2026-12-18T09:55:45+00:00"
+            "time": "2026-12-24T10:31:58+00:00",
+            "published-time": "2026-12-24T10:32:17+00:00"
         },
         {
             "name": "spatie/laravel-package-tools",
@@ -8314,16 +8314,16 @@
         },
         {
             "name": "spatie/laravel-permission",
-            "version": "8.6.5",
+            "version": "8.6.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-permission.git",
-                "reference": "53ee37cde6d0d47be2ea6f8554ba5f2c50fd6ab6"
+                "reference": "c24eb9b4eec33bfbf8e6e8ca9eac07dd8148644a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-permission/zipball/53ee37cde6d0d47be2ea6f8554ba5f2c50fd6ab6",
-                "reference": "53ee37cde6d0d47be2ea6f8554ba5f2c50fd6ab6",
+                "url": "https://api.github.com/repos/spatie/laravel-permission/zipball/c24eb9b4eec33bfbf8e6e8ca9eac07dd8148644a",
+                "reference": "c24eb9b4eec33bfbf8e6e8ca9eac07dd8148644a",
                 "shasum": ""
             },
             "require": {
@@ -8390,7 +8390,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-permission/issues",
-                "source": "https://github.com/spatie/laravel-permission/tree/8.6.5"
+                "source": "https://github.com/spatie/laravel-permission/tree/8.6.7"
             },
             "funding": [
                 {
@@ -8398,8 +8398,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T14:59:50+00:00",
-            "published-time": "2026-12-16T15:00:35+00:00"
+            "time": "2026-12-24T11:45:47+00:00",
+            "published-time": "2026-12-24T11:49:54+00:00"
         },
         {
             "name": "spatie/laravel-responsecache",
@@ -8492,16 +8492,16 @@
         },
         {
             "name": "spatie/laravel-settings",
-            "version": "3.10.3",
+            "version": "3.10.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-settings.git",
-                "reference": "2de942674bd34271a951a73dafbc281e56be9fc9"
+                "reference": "b4f5516a3234db36afde97f28257b21797f75739"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-settings/zipball/2de942674bd34271a951a73dafbc281e56be9fc9",
-                "reference": "2de942674bd34271a951a73dafbc281e56be9fc9",
+                "url": "https://api.github.com/repos/spatie/laravel-settings/zipball/b4f5516a3234db36afde97f28257b21797f75739",
+                "reference": "b4f5516a3234db36afde97f28257b21797f75739",
                 "shasum": ""
             },
             "require": {
@@ -8561,7 +8561,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-settings/issues",
-                "source": "https://github.com/spatie/laravel-settings/tree/3.10.3"
+                "source": "https://github.com/spatie/laravel-settings/tree/3.10.6"
             },
             "funding": [
                 {
@@ -8573,8 +8573,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T13:53:43+00:00",
-            "published-time": "2026-11-30T13:54:42+00:00"
+            "time": "2026-12-24T12:43:59+00:00",
+            "published-time": "2026-12-24T12:44:15+00:00"
         },
         {
             "name": "spatie/laravel-signal-aware-command",
@@ -8964,16 +8964,16 @@
         },
         {
             "name": "spatie/opening-hours",
-            "version": "4.2.11",
+            "version": "4.2.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/opening-hours.git",
-                "reference": "78223b651c040b2d82414ca75f126e96481b0210"
+                "reference": "387793589e7ba45d2d7ac15dbf3dd484828377c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/opening-hours/zipball/78223b651c040b2d82414ca75f126e96481b0210",
-                "reference": "78223b651c040b2d82414ca75f126e96481b0210",
+                "url": "https://api.github.com/repos/spatie/opening-hours/zipball/387793589e7ba45d2d7ac15dbf3dd484828377c6",
+                "reference": "387793589e7ba45d2d7ac15dbf3dd484828377c6",
                 "shasum": ""
             },
             "require": {
@@ -9024,10 +9024,10 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/opening-hours/issues",
-                "source": "https://github.com/spatie/opening-hours/tree/4.2.11"
+                "source": "https://github.com/spatie/opening-hours/tree/4.2.14"
             },
-            "time": "2026-12-17T09:48:27+00:00",
-            "published-time": "2026-12-17T09:49:40+00:00"
+            "time": "2026-12-24T12:32:33+00:00",
+            "published-time": "2026-12-24T12:33:09+00:00"
         },
         {
             "name": "spatie/packagist-api",
@@ -9302,16 +9302,16 @@
         },
         {
             "name": "spatie/robots-txt",
-            "version": "2.7.2",
+            "version": "2.7.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/robots-txt.git",
-                "reference": "2e3a90ec7d05ed9e6b8380029ed334d6bcb515bc"
+                "reference": "fcfb3cea2acf9dac538c44280d6e66a0530c4cf6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/robots-txt/zipball/2e3a90ec7d05ed9e6b8380029ed334d6bcb515bc",
-                "reference": "2e3a90ec7d05ed9e6b8380029ed334d6bcb515bc",
+                "url": "https://api.github.com/repos/spatie/robots-txt/zipball/fcfb3cea2acf9dac538c44280d6e66a0530c4cf6",
+                "reference": "fcfb3cea2acf9dac538c44280d6e66a0530c4cf6",
                 "shasum": ""
             },
             "require": {
@@ -9346,7 +9346,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/robots-txt/issues",
-                "source": "https://github.com/spatie/robots-txt/tree/2.7.2"
+                "source": "https://github.com/spatie/robots-txt/tree/2.7.4"
             },
             "funding": [
                 {
@@ -9358,8 +9358,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T12:10:08+00:00",
-            "published-time": "2026-12-17T12:11:08+00:00"
+            "time": "2026-12-24T10:27:04+00:00",
+            "published-time": "2026-12-24T10:30:45+00:00"
         },
         {
             "name": "spatie/security-advisories-health-check",
@@ -14799,16 +14799,16 @@
         },
         {
             "name": "pestphp/pest-plugin-profanity",
-            "version": "v5.0.2",
+            "version": "v5.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/pestphp/pest-plugin-profanity.git",
-                "reference": "7bf87b2bf4a7a5994e094ddb9810990d38635727"
+                "reference": "e9fbfa7b719966ccce38d752fd48a61fd71da81b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pestphp/pest-plugin-profanity/zipball/7bf87b2bf4a7a5994e094ddb9810990d38635727",
-                "reference": "7bf87b2bf4a7a5994e094ddb9810990d38635727",
+                "url": "https://api.github.com/repos/pestphp/pest-plugin-profanity/zipball/e9fbfa7b719966ccce38d752fd48a61fd71da81b",
+                "reference": "e9fbfa7b719966ccce38d752fd48a61fd71da81b",
                 "shasum": ""
             },
             "require": {
@@ -14853,10 +14853,10 @@
                 "unit"
             ],
             "support": {
-                "source": "https://github.com/pestphp/pest-plugin-profanity/tree/v5.0.2"
+                "source": "https://github.com/pestphp/pest-plugin-profanity/tree/v5.0.3"
             },
-            "time": "2026-11-28T17:40:02+00:00",
-            "published-time": "2026-12-06T18:27:13+00:00"
+            "time": "2026-12-22T16:16:09+00:00",
+            "published-time": "2026-12-23T14:38:26+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -15046,16 +15046,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "14.6.4",
+            "version": "14.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "76fdb2b43a41ddef1ed7cb99383a987b3088ebe0"
+                "reference": "943c0bb7ac62111ebbe92c63c86c36d00dc12527"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/76fdb2b43a41ddef1ed7cb99383a987b3088ebe0",
-                "reference": "76fdb2b43a41ddef1ed7cb99383a987b3088ebe0",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/943c0bb7ac62111ebbe92c63c86c36d00dc12527",
+                "reference": "943c0bb7ac62111ebbe92c63c86c36d00dc12527",
                 "shasum": ""
             },
             "require": {
@@ -15073,7 +15073,7 @@
                 "sebastian/version": "^7.1.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^13.5.4"
+                "phpunit/phpunit": "^13.5.5"
             },
             "suggest": {
                 "ext-pcov": "PHP extension that provides line coverage",
@@ -15082,7 +15082,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "14.6.x-dev"
+                    "dev-main": "14.7.x-dev"
                 }
             },
             "autoload": {
@@ -15111,7 +15111,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.6.4"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.7.1"
             },
             "funding": [
                 {
@@ -15127,8 +15127,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-17T15:01:45+00:00",
-            "published-time": "2026-12-17T15:02:40+00:00"
+            "time": "2026-12-25T08:19:20+00:00",
+            "published-time": "2026-12-25T08:20:26+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -16132,26 +16132,26 @@
         },
         {
             "name": "sebastian/global-state",
-            "version": "9.0.1",
+            "version": "9.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/global-state.git",
-                "reference": "ba68ba79da690cf7eddefd3ce5b78b20b9ba9945"
+                "reference": "6026c8b884623edb576036349532a674fc8b78c8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/ba68ba79da690cf7eddefd3ce5b78b20b9ba9945",
-                "reference": "ba68ba79da690cf7eddefd3ce5b78b20b9ba9945",
+                "url": "https://api.github.com/repos/sebastianbergmann/global-state/zipball/6026c8b884623edb576036349532a674fc8b78c8",
+                "reference": "6026c8b884623edb576036349532a674fc8b78c8",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4",
-                "sebastian/object-reflector": "^6.0",
-                "sebastian/recursion-context": "^8.0"
+                "sebastian/object-reflector": "^6.1.0",
+                "sebastian/recursion-context": "^8.0.1"
             },
             "require-dev": {
                 "ext-dom": "*",
-                "phpunit/phpunit": "^13.1.13"
+                "phpunit/phpunit": "^13.5.5"
             },
             "type": "library",
             "extra": {
@@ -16182,7 +16182,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/global-state/issues",
                 "security": "https://github.com/sebastianbergmann/global-state/security/policy",
-                "source": "https://github.com/sebastianbergmann/global-state/tree/9.0.1"
+                "source": "https://github.com/sebastianbergmann/global-state/tree/9.0.2"
             },
             "funding": [
                 {
@@ -16196,14 +16196,10 @@
                 {
                     "url": "https://thanks.dev/u/gh/sebastianbergmann",
                     "type": "thanks_dev"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/sebastian/global-state",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-06-01T15:11:33+00:00",
-            "published-time": "2026-06-01T15:20:45+00:00"
+            "time": "2026-12-25T08:17:15+00:00",
+            "published-time": "2026-12-25T08:18:23+00:00"
         },
         {
             "name": "sebastian/lines-of-code",
