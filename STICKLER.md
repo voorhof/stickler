@@ -55,7 +55,7 @@ The dedicated [Filament implementation guide](FILAMENT.md), [Composer package gu
 
 When preparing a Stickler-based project for production deployment, complete the following checklist to ensure the application is secure, properly configured, and ready for real traffic:
 
-- [ ] **Change all default credentials** — Update the seeded admin user passwords and review the `ADMIN_EMAIL` and `ADMIN_PASSWORD` values in `.env`.
+- [ ] **Change all default credentials** — Set unique values for `ST_ADMIN_NAME`, `ST_ADMIN_EMAIL`, and `ST_ADMIN_PASSWORD` in `.env`; do not keep the example credentials.
 - [ ] **Verify administrative accounts** — Ensure at least one active administrator exists with a confirmed email address and secure password.
 - [ ] **Update application identity** — Set `APP_NAME`, `APP_URL`, and `APP_LOCALE` in `.env` to match your project.
 - [ ] **Configure a real mail driver** — Replace the default `log` mail driver with a production-ready service (e.g., Mailgun, Postmark, SES) and update the `MAIL_` variables in `.env`.
@@ -65,12 +65,18 @@ When preparing a Stickler-based project for production deployment, complete the 
 - [ ] **Secure sessions** — Set `SESSION_SECURE_COOKIE=true` when serving over HTTPS.
 - [ ] **Configure backups** — Verify `BACKUP_` settings in `.env` and run `php artisan backup:run` to confirm backups work.
 - [ ] **Enable response caching & dynamic headers** — Set `RESPONSE_CACHE_ENABLED=true` for production performance.
-- [ ] **Configure queue worker** — Ensure a queue worker is running (e.g., via supervisor) for email delivery, sitemap generation, and webhook processing with transaction-safe commit verification.
+- [ ] **Configure queue worker and webhook delivery** — Run a queue worker for queued mail, media conversions, sitemap generation, and other jobs. Mollie webhooks are handled during the incoming HTTP request, so ensure the webhook URL is publicly reachable by Mollie; webhook processing itself is not a queued job.
 - [ ] **Verify scheduled tasks** — Confirm the cron scheduler is running for daily cart cleanup (`carts:cleanup`), weekly orphaned media pruning (`media:prune-orphans`), and scheduled content cache clearing.
 - [ ] **Set up monitoring** — Configure health checks and review Telescope is disabled in production (default behavior).
 - [ ] **Update branding** — Replace the default logo and artwork in `public/` and update any hardcoded references in Blade views.
 
 ## Installing Stickler
+
+### Requirements
+
+- **PHP 8.4 or newer in the 8.x series** and the extensions declared by `composer.json`: `ext-dom`, `ext-exif`, `ext-fileinfo`, `ext-imagick`, `ext-json`, `ext-libxml`, `ext-pdo`, and `ext-zip`. Also enable the PDO driver for the database you choose; the example environment uses SQLite.
+- **Composer** for PHP dependencies and **Node.js with npm** for Vite asset builds. `package.json` does not pin a Node.js version; use a Node.js release supported by the installed Vite version.
+- The PHP **Imagick** extension is used for image processing. Video conversions need the external `ffmpeg` and `ffprobe` executables; set `FFMPEG_PATH` and `FFPROBE_PATH` in `.env` to their paths on your machine. The example file shows Windows and Linux path formats.
 
 ### Laravel Installer
 
@@ -78,17 +84,17 @@ The easiest way to install this starter kit is using the [Laravel Installer](htt
 This will set up the project automatically.
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.14.3 --phpunit
+laravel new my-app --using=voorhof/stickler:v1.14.5 --phpunit
 ```
 
-> **Important:** Always specify a version tag (e.g., `v1.14.3`) when using the `--using` flag. Without a version, the Laravel installer will check out the development branch (`dev-main`) instead of the latest stable release.
+> **Important:** Always specify a version tag (e.g., `v1.14.5`) when using the `--using` flag. Without a version, the Laravel installer will check out the development branch (`dev-main`) instead of the latest stable release.
 
 The `--phpunit` flag is required because Stickler already includes Pest. Without it, the Laravel installer will attempt to install Pest again and run the `pest-plugin-drift` migration tool, which may modify the existing test files.
 
 At the end of the installation, the Laravel installer may prompt you with interactive Laravel Boost questions. Boost is already pre-configured for Stickler via `boost.json`, so you can simply accept the defaults by pressing Enter on each prompt. If you prefer to skip these prompts entirely, use the `--no-boost` flag:
 
 ```bash
-laravel new my-app --using=voorhof/stickler:v1.14.3 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler:v1.14.5 --phpunit --no-boost
 ```
 
 After installation, update the variables, such as `APP_NAME` and `APP_URL`, in the `.env` file so that they match your environment.
@@ -104,23 +110,30 @@ RESPONSE_CACHE_ENABLED=true
 
 When response caching is enabled, public GET routes use dynamic HTTP cache headers (`SetDynamicCacheHeaders`) and Spatie ResponseCache. For anonymous guests, responses include `Cache-Control: public, max-age=60, s-maxage=300` and `ETag` to allow edge CDNs and proxies to cache generic pages. For visitors with a `cart_token` cookie, an authenticated session, or session flash messages, response headers dynamically switch to `Cache-Control: private, max-age=60` with `Vary: Cookie, Accept-Encoding` to prevent shared proxy/CDN cache poisoning. After upgrading an existing installation, run `php artisan responsecache:clear` once to remove pages cached before this rule existed.
 
-You can log in to the Filament admin dashboard via `/admin` using the login details defined in .env:
-
-- email: admin@example.com
-- password: password
+The first Filament admin account is seeded from `ST_ADMIN_NAME`, `ST_ADMIN_EMAIL`, and `ST_ADMIN_PASSWORD` in `.env`. Set these values before seeding, then sign in at `/admin` with the values you configured; the example credentials are placeholders and must not be used in production.
 
 ### Custom installation
 
-You may also install Stickler manually by cloning the repository and running the following commands:
+Use the Laravel Installer above when starting a new application. 
+This source-checkout path is for contributors or adopters who intentionally want to clone the repository. 
+The command uses a tagged starter-kit release; contributors should clone the branch they are working on 
+and then run the setup commands starting at `composer install`.
 
 ```bash
-git clone --branch v1.14.3 https://github.com/voorhof/stickler.git my-app
+git clone --branch v1.14.5 https://github.com/voorhof/stickler.git my-app
 cd my-app
 composer install
 cp .env.example .env
+# Set ST_ADMIN_NAME, ST_ADMIN_EMAIL, and ST_ADMIN_PASSWORD in .env before seeding.
 php artisan key:generate
-php artisan migrate
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
+php artisan migrate --seed
+php artisan storage:link
+npm ci
+npm run build
 ```
+
+The SQLite-file command is only needed when using the default SQLite database; configure `.env` for another database instead. For contributor-specific guidance and quality checks, see [CONTRIBUTING.md](CONTRIBUTING.md). Before using the seeded sample content outside local development, review the customization checklist above.
 
 Make sure you have all this covered:
 - composer install
@@ -131,7 +144,7 @@ Make sure you have all this covered:
 - PhpStorm settings (or other editor)
 - update art in public folder (and references to the logo's inside blade views)
 - re-generate llms.txt to fit your project
-
+- 
 ## Optional feature settings
 
 Optional features are controlled by environment variables in `.env`. Every option below defaults to `true` when omitted.

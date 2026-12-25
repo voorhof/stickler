@@ -10,16 +10,7 @@ Thank you for considering a contribution to Stickler. Bug reports, feature ideas
 
 ## Development Setup
 
-```bash
-git clone https://github.com/voorhof/stickler.git
-cd stickler
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-npm install
-npm run build
-```
+For local development, clone the branch you intend to work on, then follow the setup commands beginning at `composer install` in [Custom installation in `STICKLER.md`](STICKLER.md#custom-installation). That is the shared source-checkout setup for environment configuration, SQLite initialization, seeding, the storage link, and frontend assets. New application adopters should use the [Laravel Installer instructions](STICKLER.md#laravel-installer) instead.
 
 ## Making Changes
 
