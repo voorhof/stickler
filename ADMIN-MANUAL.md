@@ -112,6 +112,48 @@ Onder **Shop management** staan bestellingen, winkelmanden, producten en product
 
 Winkel- en betaalmogelijkheden zijn afhankelijk van de website-instellingen. De aanwezigheid van Products in het beheerportaal betekent niet dat de winkel voor bezoekers actief is.
 
+### Productvarianten en btw
+
+Maak onder **Products → Variant Option Types** eerst gedeelde optie-types aan, bijvoorbeeld kleur of maat, en voeg de bijbehorende opties toe. Koppel in het productformulier de juiste opties aan elke variant. Een variant kan een eigen SKU, voorraad, prijs en korting hebben; controleer die gegevens per variant voordat je opslaat.
+
+Productprijzen zijn inclusief btw. Bij **Tax rate** kun je voor een product 0%, 6%, 12% of 21% kiezen; laat het veld leeg om het ingestelde standaardtarief te gebruiken (standaard 21%). Een variant erft het btw-tarief van het product tenzij je voor die variant een tarief kiest. Laat een tariefwijziging over aan iemand die verantwoordelijk is voor de fiscale instellingen.
+
+### Bestellingen en betaalstatus
+
+Open **Shop management → Orders** om een bestelling te bekijken. Alleen medewerkers met de juiste bestelrechten mogen statussen wijzigen; volg daarbij de interne werkafspraken. De bestelstatus beschrijft de afhandeling, terwijl de betaalstatus de betaling beschrijft. De ene status bewijst de andere niet.
+
+| Bestelstatus | Betekenis |
+| --- | --- |
+| `Pending` | De bestelling is ontvangen maar nog niet bevestigd. |
+| `Confirmed` | De bestelling is bevestigd; dit zegt op zichzelf niets over verzending. |
+| `Processing` | De bestelling wordt voorbereid. |
+| `Shipped` | De bestelling is verzonden. |
+| `Delivered` | De bestelling is als afgeleverd gemarkeerd. |
+| `Cancelled` | De bestelling is geannuleerd. Bij overgang naar deze status herstelt Stickler de voorraad automatisch. |
+
+| Betaalstatus | Betekenis |
+| --- | --- |
+| `Unpaid` | De betaling is niet als betaald geregistreerd. |
+| `Paid` | De betaling is als betaald geregistreerd. |
+| `Refunded` | Een terugbetaling is als voltooid geregistreerd. |
+
+De statusvelden in het beheerportaal registreren de status; ze voeren zelf geen betaling of terugbetaling uit. Er is geen terugbetaalactie in het beheerportaal. Controleer een betaling of terugbetaling in Mollie. Als de bestelstatus en betaalstatus niet overeenkomen, of als een klant een terugbetaling vraagt, wijzig dan niet op basis van een vermoeden maar controleer Mollie en overleg met de bevoegde manager.
+
+### Importeren en exporteren
+
+Op de lijstpagina’s van **Pages**, **Blogposts**, **Products**, **Projects** en **Users** staan, als je account ze mag gebruiken, acties om records te importeren en exporteren. **Orders** kunnen worden geëxporteerd maar niet via deze actie worden geïmporteerd. De importactie accepteert CSV en biedt een voorbeeldbestand aan. Gebruik dat bestand, behoud de kopregel en koppel de CSV-kolommen in het importvenster aan de juiste velden.
+
+| Onderdeel | Verplichte velden | Optionele velden |
+| --- | --- | --- |
+| Pages en Blogposts | `slug`, `title`, `intro` | `content`, `published_at` |
+| Projects | `slug`, `title`, `intro` | `content`, `website_title`, `website_url`, `published_at` |
+| Products | `slug`, `title`, `intro`, `price`, `stock_quantity` | `content`, `sku`, `discount_price`, `is_discounted`, `website_title`, `website_url`, `order_column`, `published_at` |
+| Users | `name`, `email` | `locale` |
+
+De import controleert verplichte waarden en veldformaten. Productprijzen worden in euro’s en inclusief btw opgegeven. `published_at` moet leeg zijn of een geldige datum bevatten; een lege waarde laat het item ongepubliceerd. Media, categorieën, tags, btw-tarieven en productvarianten zijn geen importvelden en moeten zo nodig in het beheerportaal worden ingesteld. De melding na afloop toont het aantal geslaagde en mislukte rijen; bekijk de foutdetails, herstel de brongegevens en importeer mislukte rijen opnieuw.
+
+Exports bevatten de beschikbare gegevens van het gekozen onderdeel. Bestellingsexports bevatten onder meer klantnamen, e-mailadressen, betaalreferenties, adressen en notities; gebruikerexports bevatten namen en e-mailadressen. Behandel deze bestanden als vertrouwelijke persoonsgegevens en deel ze alleen via goedgekeurde kanalen met bevoegde medewerkers.
+
 ### Berichten beantwoorden
 
 Open **Messages**, lees het bericht en controleer het e-mailadres. Vul je antwoord in het veld **Reply** in; dit veld laat maximaal 1.000 tekens toe. Sla het record op en kies **Send email (E-mail verzenden)**. Bevestig pas nadat je ontvanger en antwoord opnieuw hebt gecontroleerd. De verzendactie kan alleen verschijnen als je account het bericht mag aanpassen. Een bericht kan daarnaast worden gearchiveerd; archiveren is niet hetzelfde als permanent verwijderen.
@@ -346,6 +388,48 @@ Tags are shorter keywords. Choose them in a content form or add them in the tag 
 **Shop management** contains orders, carts, products, and product options. A product has content and media like other public items, plus shop details. Check the price, stock, any discount, and variants carefully before saving. Orders and carts may contain customer details; open them only for a valid work task.
 
 Shopping and payment options depend on the website settings. Seeing **Products** in the admin panel does not mean shopping is enabled for visitors.
+
+### Product variants and VAT
+
+Under **Products → Variant Option Types**, create shared option types such as colour or size and add their options. In the product form, assign the appropriate options to each variant. A variant can have its own SKU, stock, price, and discount; check those details for every variant before saving.
+
+Product prices include VAT. For **Tax rate**, choose 0%, 6%, 12%, or 21% for a product, or leave it empty to use the configured default rate (21% by default). A variant inherits the product’s tax rate unless you choose a rate for that variant. Leave tax-rate changes to someone responsible for tax settings.
+
+### Orders and payment status
+
+Open **Shop management → Orders** to review an order. Only staff with the relevant order permissions should change statuses; follow your organization’s procedures. Order status describes fulfillment, while payment status describes payment. One status does not prove the other.
+
+| Order status | Meaning |
+| --- | --- |
+| `Pending` | The order has been received but not yet confirmed. |
+| `Confirmed` | The order is confirmed; this does not by itself mean it has shipped. |
+| `Processing` | The order is being prepared. |
+| `Shipped` | The order has been shipped. |
+| `Delivered` | The order has been marked as delivered. |
+| `Cancelled` | The order is cancelled. When it changes to this status, Stickler automatically restores stock. |
+
+| Payment status | Meaning |
+| --- | --- |
+| `Unpaid` | The payment is not recorded as paid. |
+| `Paid` | The payment is recorded as paid. |
+| `Refunded` | A refund is recorded as completed. |
+
+The status fields record status; they do not initiate a payment or refund. There is no refund action in the admin panel. Verify payments and refunds in Mollie. If the order and payment statuses disagree, or a customer requests a refund, do not guess or change the status based on an assumption: check Mollie and consult an authorized manager.
+
+### Importing and exporting
+
+The list pages for **Pages**, **Blogposts**, **Products**, **Projects**, and **Users** have import and export actions when your account is allowed to use them. **Orders** can be exported but cannot be imported through this action. The import action accepts CSV and offers an example file. Start with that file, keep its header row, and map the CSV columns to the correct fields in the import dialog.
+
+| Section | Required fields | Optional fields |
+| --- | --- | --- |
+| Pages and Blogposts | `slug`, `title`, `intro` | `content`, `published_at` |
+| Projects | `slug`, `title`, `intro` | `content`, `website_title`, `website_url`, `published_at` |
+| Products | `slug`, `title`, `intro`, `price`, `stock_quantity` | `content`, `sku`, `discount_price`, `is_discounted`, `website_title`, `website_url`, `order_column`, `published_at` |
+| Users | `name`, `email` | `locale` |
+
+Imports validate required values and field formats. Product prices are entered in euros and include VAT. `published_at` must be empty or a valid date; leaving it empty keeps the item unpublished. Media, categories, tags, tax rates, and product variants are not import fields and must be set in the admin panel if needed. The completion notice reports successful and failed row counts; review the failure details, correct the source data, and retry failed rows.
+
+Exports contain the available data for the selected section. Order exports include customer names, email addresses, payment references, addresses, and notes; user exports include names and email addresses. Treat these files as confidential personal data and share them only with authorized staff through approved channels.
 
 ### Replying to messages
 
