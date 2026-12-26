@@ -5,7 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.4...HEAD)
+## [Unreleased](https://github.com/voorhof/stickler/compare/v1.14.5...HEAD)
+
+## [v1.14.5](https://github.com/voorhof/stickler/compare/v1.14.4...v1.14.5) - 2026-12-26
+
+### What's Changed
+
+* Documentation updates by @voorhof in https://github.com/voorhof/stickler/pull/64
+
+1. Composer security updates
+2. Updated documentation .md files
+
+**Full Changelog**: https://github.com/voorhof/stickler/compare/v1.14.4...v1.14.5
 
 ## [v1.14.4](https://github.com/voorhof/stickler/compare/v1.14.3...v1.14.4) - 2026-12-25
 
